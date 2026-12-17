@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eliminatorias</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* === COLORES DEL CLUB (Cambia estos códigos si necesitas ajustar el tono) === */
+    :root {
+      --color-principal: #14532d;      /* Verde oscuro principal */
+      --color-secundario: #166534;     /* Verde al pulsar botones */
+      --color-ganador-bg: #dcfce7;     /* Fondo verde suave para el ganador */
+      --fondo: #f4f6f5;                /* Fondo general de la pantalla */
+      --blanco: #ffffff;
+      --borde: #d1d5db;
+      --texto: #1f2937;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); padding: 14px; }
+
+    /* Cabecera con logo */
+    header {
+      background: var(--color-principal);
+      color: var(--blanco);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .marca { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      background: var(--blanco);
+      padding: 3px;
+      border-radius: 8px;
+    }
+    header h1 {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .panel {
+      background: var(--blanco);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+
+    /* Entrada uno a uno */
+    .entrada-grupo { display: flex; gap: 8px; margin-top: 8px; }
+    .entrada-grupo input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .entrada-grupo input:focus { outline: 2px solid var(--color-principal); border-color: transparent; }
+
+    .lista-participantes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      min-height: 20px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef2f0;
+      border: 1px solid var(--borde);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .chip button {
+      background: none;
+      color: #6b7280;
+      border: none;
+      padding: 0;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .chip button:hover { color: #b91c1c; background: none; }
+
+    .controles {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #eee;
+    }
+
+    button {
+      background: var(--color-principal);
+      color: var(--blanco);
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--color-secundario); }
+    button.secundario { background: var(--blanco); color: var(--color-principal); }
+    button.peligro { background: #b91c1c; color: var(--blanco); }
+
+    /* Cuadro de eliminatorias */
+    .bracket { display: flex; gap: 22px; overflow-x: auto; padding-bottom: 20px; align-items: flex-start; }
+    .ronda { min-width: 235px; display: flex; flex-direction: column; gap: 14px; }
+    .ronda h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: var(--color-principal);
+      margin: 0 0 4px 0;
+      text-align: center;
+      border-bottom: 2px solid var(--color-principal);
+      padding-bottom: 4px;
+    }
+    .cruce {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .jugador {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+      gap: 8px;
+    }
+    .jugador:last-child { border-bottom: none; }
+    .jugador:hover { background: #f0fdf4; }
+    .jugador.ganador { background: var(--color-ganador-bg); font-weight: 700; color: var(--color-principal); }
+    .jugador.bye { color: #9ca3af; font-style: italic; cursor: default; }
+    .nombre { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .puntos {
+      width: 44px;
+      text-align: center;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      padding: 4px;
+      font-size: 0.9rem;
+    }
+    .campeon-box {
+      background: var(--color-principal);
+      color: var(--blanco);
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .campeon-box span { display: block; font-size: 1.35rem; font-weight: 700; margin-top: 6px; }
+    .oculto { display: none !important; }
+    .ayuda { font-size: 0.85rem; color: #6b7280; margin: 4px 0 0 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="marca">
+    <!-- Sube tu imagen con el nombre exacto logo.png a la misma carpeta de GitHub -->
+    <img src="logo.png" alt="Logo del club" class="logo" onerror="this.style.display='none'">
+    <h1>Eliminatorias</h1>
+  </div>
+  <div id="acciones-torneo" class="oculto" style="display:flex; gap:8px;">
+    <button class="secundario" onclick="copiarResumen()">Copiar</button>
+    <button class="peligro" onclick="reiniciar()">Nuevo</button>
+  </div>
+</header>
+
+<div id="setup" class="panel">
+  <strong>Añadir participantes o equipos (<span id="contador">0</span>)</strong>
+  <p class="ayuda">Escribe un nombre y pulsa + o Intro. Los pases directos (BYE) se calculan solos.</p>
+
+  <div class="entrada-grupo">
+    <input type="text" id="nuevo-nombre" placeholder="Nombre del arquero o equipo..." autocomplete="off">
+    <button onclick="agregarParticipante()">+</button>
+  </div>
+
+  <div id="lista-participantes" class="lista-participantes"></div>
+
+  <div class="controles">
+    <label><input type="checkbox" id="mezclar" checked> Sortear cruces</label>
+    <button onclick="crearTorneo()">Generar cuadro</button>
+  </div>
+</div>
+
+<div id="zona-torneo" class="oculto">
+  <p class="ayuda" style="margin-bottom:12px;">Pulsa sobre el ganador de cada cruce para pasarlo de ronda. Los puntos son opcionales.</p>
+  <div id="bracket" class="bracket"></div>
+</div>
+
+<script>
+  let participantes = [];
+  let rondas = [];
+
+  const inputNombre = document.getElementById('nuevo-nombre');
+  inputNombre.addEventListener('keypress', e => {
+    if (e.key === 'Enter') agregarParticipante();
+  });
+
+  function agregarParticipante() {
+    const nombre = inputNombre.value.trim();
+    if (!nombre) return;
+    participantes.push(nombre);
+    inputNombre.value = '';
+    inputNombre.focus();
+    renderParticipantes();
+  }
+
+  function eliminarParticipante(index) {
+    participantes.splice(index, 1);
+    renderParticipantes();
+  }
+
+  function renderParticipantes() {
+    document.getElementById('contador').textContent = participantes.length;
+    const cont = document.getElementById('lista-participantes');
+    cont.innerHTML = '';
+    participantes.forEach((nombre, i) => {
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.innerHTML = `<span>${nombre}</span><button onclick="eliminarParticipante(${i})" title="Quitar">×</button>`;
+      cont.appendChild(chip);
+    });
+  }
+
+  function cargarGuardado() {
+    const data = localStorage.getItem('torneo_arco_v2');
+    if (data) {
+      rondas = JSON.parse(data);
+      mostrarTorneo();
+    }
+  }
+
+  function guardar() {
+    localStorage.setItem('torneo_arco_v2', JSON.stringify(rondas));
+  }
+
+  function crearTorneo() {
+    if (participantes.length < 2) {
+      alert('Añade al menos 2 participantes.');
+      return;
+    }
+
+    let nombres = [...participantes];
+    if (document.getElementById('mezclar').checked) {
+      nombres.sort(() => Math.random() - 0.5);
+    }
+
+    const total = Math.pow(2, Math.ceil(Math.log2(nombres.length)));
+    const numByes = total - nombres.length;
+    const numRondas = Math.log2(total);
+    rondas = [];
+
+    let r0 = [];
+    let idx = 0;
+    for (let i = 0; i < numByes; i++) {
+      r0.push({ p1: nombres[idx++], p2: 'BYE', s1: '', s2: '', ganador: 1 });
+    }
+    while (idx < nombres.length) {
+      r0.push({ p1: nombres[idx++], p2: nombres[idx++], s1: '', s2: '', ganador: null });
+    }
+    rondas.push(r0);
+
+    for (let r = 1; r < numRondas; r++) {
+      let matches = [];
+      for (let m = 0; m < total / Math.pow(2, r + 1); m++) {
+        matches.push({ p1: null, p2: null, s1: '', s2: '', ganador: null });
+      }
+      rondas.push(matches);
+    }
+
+    r0.forEach((m, i) => {
+      if (m.ganador === 1) propagar(0, i, m.p1);
+    });
+
+    guardar();
+    mostrarTorneo();
+  }
+
+  function propagar(r, m, nombre) {
+    if (r + 1 >= rondas.length) return;
+    const sigMatch = rondas[r + 1][Math.floor(m / 2)];
+    const slot = (m % 2 === 0) ? 'p1' : 'p2';
+    if (sigMatch[slot] !== nombre) {
+      sigMatch[slot] = nombre;
+      sigMatch.ganador = null;
+      sigMatch.s1 = '';
+      sigMatch.s2 = '';
+      propagar(r + 1, Math.floor(m / 2), null);
+    }
+  }
+
+  function elegirGanador(r, m, cual) {
+    const match = rondas[r][m];
+    const nombre = cual === 1 ? match.p1 : match.p2;
+    if (!nombre || nombre === 'BYE') return;
+    match.ganador = cual;
+    propagar(r, m, nombre);
+    guardar();
+    render();
+  }
+
+  function actualizarPuntos(r, m, cual, valor) {
+    rondas[r][m][cual === 1 ? 's1' : 's2'] = valor;
+    guardar();
+  }
+
+  function nombreRonda(r, totalRondas) {
+    const faltan = totalRondas - r;
+    if (faltan === 1) return 'Final';
+    if (faltan === 2) return 'Semifinales';
+    if (faltan === 3) return 'Cuartos';
+    if (faltan === 4) return 'Octavos';
+    return 'Ronda ' + (r + 1);
+  }
+
+  function mostrarTorneo() {
+    document.getElementById('setup').classList.add('oculto');
+    document.getElementById('zona-torneo').classList.remove('oculto');
+    document.getElementById('acciones-torneo').classList.remove('oculto');
+    render();
+  }
+
+  function render() {
+    const cont = document.getElementById('bracket');
+    cont.innerHTML = '';
+
+    rondas.forEach((ronda, r) => {
+      const col = document.createElement('div');
+      col.className = 'ronda';
+      col.innerHTML = `<h2>${nombreRonda(r, rondas.length)}</h2>`;
+
+      ronda.forEach((match, m) => {
+        const div = document.createElement('div');
+        div.className = 'cruce';
+
+        [1, 2].forEach(cual => {
+          const nombre = cual === 1 ? match.p1 : match.p2;
+          const pts = cual === 1 ? match.s1 : match.s2;
+          const row = document.createElement('div');
+          row.className = 'jugador' +
+            (match.ganador === cual ? ' ganador' : '') +
+            (nombre === 'BYE' ? ' bye' : '');
+
+          const span = document.createElement('span');
+          span.className = 'nombre';
+          span.textContent = nombre || '—';
+          row.appendChild(span);
+
+          if (nombre && nombre !== 'BYE') {
+            row.onclick = () => elegirGanador(r, m, cual);
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = 'puntos';
+            inp.placeholder = 'Pts';
+            inp.value = pts;
+            inp.onclick = e => e.stopPropagation();
+            inp.oninput = e => actualizarPuntos(r, m, cual, e.target.value);
+            row.appendChild(inp);
+          }
+          div.appendChild(row);
+        });
+        col.appendChild(div);
+      });
+
+      if (r === rondas.length - 1 && ronda[0].ganador) {
+        const camp = ronda[0].ganador === 1 ? ronda[0].p1 : ronda[0].p2;
+        const box = document.createElement('div');
+        box.className = 'campeon-box';
+        box.innerHTML = `🏆 Campeón <span>${camp}</span>`;
+        col.appendChild(box);
+      }
+
+      cont.appendChild(col);
+    });
+  }
+
+  function copiarResumen() {
+    let texto = '🏹 *Resultados Eliminatorias*\n\n';
+    rondas.forEach((ronda, r) => {
+      texto += `*${nombreRonda(r, rondas.length)}*\n`;
+      ronda.forEach(m => {
+        if (m.p2 === 'BYE') return;
+        const p1 = m.p1 || '?';
+        const p2 = m.p2 || '?';
+        const s1 = m.s1 ? ` (${m.s1})` : '';
+        const s2 = m.s2 ? ` (${m.s2})` : '';
+        const g1 = m.ganador === 1 ? ' ✅' : '';
+        const g2 = m.ganador === 2 ? ' ✅' : '';
+        texto += `• ${p1}${s1}${g1} vs ${p2}${s2}${g2}\n`;
+      });
+      texto += '\n';
+    });
+    navigator.clipboard.writeText(texto).then(() => alert('Resumen copiado para WhatsApp.'));
+  }
+
+  function reiniciar() {
+    if (confirm('¿Empezar un torneo nuevo? Se borrará el actual.')) {
+      localStorage.removeItem('torneo_arco_v2');
+      rondas = [];
+      document.getElementById('setup').classList.remove('oculto');
+      document.getElementById('zona-torneo').classList.add('oculto');
+      document.getElementById('acciones-torneo').classList.add('oculto');
+    }
+  }
+
+  cargarGuardado();
+</script>
+</body>
+</html>
