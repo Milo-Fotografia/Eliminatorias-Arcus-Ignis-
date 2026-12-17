@@ -2,534 +2,510 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eliminatorias</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Eliminatorias · Arcus Ignis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --color-principal: #14532d;
-      --color-secundario: #166534;
-      --color-ganador-bg: #dcfce7;
-      --fondo: #f4f6f5;
-      --blanco: #ffffff;
-      --borde: #d1d5db;
-      --texto: #1f2937;
-      --oro: #b45309;
-      --bronce: #9a3412;
+      --verde-oscuro: #0b3b20;
+      --verde-medio: #14532d;
+      --verde-brillo: #1b6e3c;
+      --verde-suave: #e6f4ec;
+      --dorado: #d97706;
+      --dorado-suave: #fef3c7;
+      --bronce: #b45309;
+      --bronce-suave: #ffedd5;
+      --fondo: #eef3f0;
+      --tarjeta: #ffffff;
+      --borde: #d5dfd9;
+      --texto: #18221c;
+      --texto-sec: #5c6e63;
+      --rojo: #b91c1c;
     }
 
-    * { box-sizing: border-box; font-family: 'Kufam', sans-serif; }
-    body { margin: 0; background: var(--fondo); color: var(--texto); padding: 14px; }
+    * {
+      box-sizing: border-box;
+      font-family: 'Kufam', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      padding: 12px;
+      padding-bottom: 40px;
+      min-height: 100vh;
+    }
+
+    /* CABECERA */
     header {
-      background: var(--color-principal);
-      color: var(--blanco);
-      padding: 12px 16px;
-      border-radius: 12px;
+      background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border-bottom: 3px solid var(--dorado);
       margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(11, 59, 32, 0.22);
     }
-    .marca { display: flex; align-items: center; gap: 12px; }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .logo {
-      height: 44px;
-      width: auto;
+      height: 48px;
+      width: 48px;
       object-fit: contain;
-      background: var(--blanco);
-      padding: 3px;
-      border-radius: 8px;
-    }
-    header h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.03em; }
-
-    .panel {
-      background: var(--blanco);
-      padding: 16px;
+      background: #ffffff;
+      padding: 4px;
       border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
     }
 
-    .entrada-grupo { display: flex; gap: 8px; margin-top: 8px; }
+    .titulos h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .titulos span {
+      font-size: 0.72rem;
+      color: #bbf7d0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .acciones-header {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* PANEL PRINCIPAL */
+    .panel {
+      background: var(--tarjeta);
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--borde);
+      box-shadow: 0 4px 14px rgba(11, 59, 32, 0.06);
+      margin-bottom: 16px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .panel-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-contador {
+      background: var(--verde-oscuro);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 20px;
+    }
+
+    .btn-limpiar {
+      background: none;
+      color: var(--texto-sec);
+      border: none;
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .ayuda {
+      font-size: 0.8rem;
+      color: var(--texto-sec);
+      margin: 0 0 14px 0;
+      line-height: 1.4;
+    }
+
+    /* FORMULARIO DE ENTRADA */
+    .entrada-grupo {
+      display: flex;
+      gap: 8px;
+    }
+
     .entrada-grupo input {
       flex: 1;
-      padding: 11px;
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      font-size: 0.95rem;
+      min-width: 0;
+      padding: 13px 14px;
+      border: 2px solid var(--borde);
+      border-radius: 12px;
+      font-size: 16px; /* Evita zoom automático en móviles */
+      background: #f9fbfa;
+      color: var(--texto);
+      transition: border-color 0.2s, background 0.2s;
     }
-    .entrada-grupo input:focus { outline: 2px solid var(--color-principal); border-color: transparent; }
 
-    .lista-participantes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; min-height: 20px; }
+    .entrada-grupo input:focus {
+      outline: none;
+      border-color: var(--verde-medio);
+      background: #ffffff;
+    }
+
+    .btn-add {
+      background: var(--verde-medio);
+      color: #ffffff;
+      border: none;
+      width: 52px;
+      border-radius: 12px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(20, 83, 45, 0.25);
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .btn-add:active {
+      transform: scale(0.94);
+      background: var(--verde-oscuro);
+    }
+
+    /* LISTA DE PARTICIPANTES */
+    .lista-participantes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      min-height: 24px;
+    }
+
+    .lista-vacia {
+      width: 100%;
+      text-align: center;
+      padding: 16px;
+      border: 1px dashed var(--borde);
+      border-radius: 12px;
+      color: var(--texto-sec);
+      font-size: 0.82rem;
+    }
+
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #eef2f0;
-      border: 1px solid var(--borde);
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.9rem;
+      background: var(--verde-suave);
+      border: 1px solid #b8dfc8;
+      color: var(--verde-oscuro);
+      padding: 6px 10px 6px 6px;
+      border-radius: 30px;
+      font-size: 0.88rem;
       font-weight: 600;
+      animation: popIn 0.18s ease-out;
     }
-    .chip button {
+
+    @keyframes popIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .chip-num {
+      background: var(--verde-medio);
+      color: #ffffff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chip-del {
       background: none;
-      color: #6b7280;
+      color: var(--texto-sec);
       border: none;
-      padding: 0;
-      font-size: 1.1rem;
+      padding: 0 2px;
+      font-size: 1.15rem;
       line-height: 1;
       cursor: pointer;
     }
-    .chip button:hover { color: #b91c1c; background: none; }
 
+    .chip-del:hover { color: var(--rojo); }
+
+    /* INTERRUPTORES (SWITCHES) */
     .opciones {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #eee;
-      font-size: 0.9rem;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #edf2ef;
     }
-    .opciones label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 
-    .controles { display: flex; justify-content: flex-end; margin-top: 16px; }
-
-    button {
-      background: var(--color-principal);
-      color: var(--blanco);
-      border: none;
-      padding: 11px 16px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.86rem;
       font-weight: 600;
+      color: var(--texto);
+    }
+
+    .switch-row small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.74rem;
+      color: var(--texto-sec);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 26px;
+      transition: 0.25s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.25s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--verde-medio);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* BOTONES GENERALES */
+    .btn-principal {
+      width: 100%;
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-brillo) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.28);
+      transition: transform 0.1s;
+    }
+
+    .btn-principal:active { transform: scale(0.98); }
+
+    .btn-mini {
+      border: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
     }
-    button:hover { background: var(--color-secundario); }
-    button.secundario { background: var(--blanco); color: var(--color-principal); }
-    button.peligro { background: #b91c1c; color: var(--blanco); }
 
-    .bracket { display: flex; gap: 22px; overflow-x: auto; padding-bottom: 20px; align-items: flex-start; }
-    .ronda { min-width: 245px; display: flex; flex-direction: column; gap: 14px; }
-    .ronda h2 {
-      font-size: 0.95rem;
-      color: var(--color-principal);
-      margin: 0 0 4px 0;
+    .btn-blanco { background: #ffffff; color: var(--verde-oscuro); }
+    .btn-peligro { background: rgba(185, 28, 28, 0.9); color: #ffffff; }
+
+    /* CUADRO DE ELIMINATORIAS */
+    .aviso-tactil {
       text-align: center;
-      border-bottom: 2px solid var(--color-principal);
-      padding-bottom: 4px;
+      font-size: 0.8rem;
+      color: var(--texto-sec);
+      background: #ffffff;
+      border: 1px solid var(--borde);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
     }
-    .etiqueta-cruce {
-      font-size: 0.75rem;
+
+    .bracket {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 24px;
+      align-items: flex-start;
+      scroll-snap-type: x proximity;
+    }
+
+    .ronda {
+      min-width: 260px;
+      max-width: 280px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-snap-align: start;
+    }
+
+    .ronda-titulo {
+      background: var(--verde-oscuro);
+      color: #ffffff;
+      font-size: 0.84rem;
       font-weight: 700;
       text-transform: uppercase;
-      padding: 5px 10px;
-      background: #e5e7eb;
-      color: #374151;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.06em;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin: 0;
+      box-shadow: 0 2px 6px rgba(11, 59, 32, 0.15);
     }
-    .etiqueta-cruce.oro { background: #fef3c7; color: var(--oro); }
-    .etiqueta-cruce.bronce { background: #ffedd5; color: var(--bronce); }
 
     .cruce {
-      background: var(--blanco);
+      background: var(--tarjeta);
       border: 1px solid var(--borde);
-      border-radius: 8px;
+      border-left: 4px solid var(--verde-medio);
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
     }
+
+    .cruce.tipo-oro { border-left-color: var(--dorado); }
+    .cruce.tipo-bronce { border-left-color: var(--bronce); }
+    .cruce.tipo-puesto { border-left-color: #64748b; }
+
+    .etiqueta-cruce {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      background: #f1f5f9;
+      color: #475569;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .etiqueta-cruce.oro { background: var(--dorado-suave); color: #92400e; }
+    .etiqueta-cruce.bronce { background: var(--bronce-suave); color: #9a3412; }
+
     .jugador {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
+      padding: 11px 12px;
       cursor: pointer;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid #f0f4f1;
       gap: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      transition: background 0.15s;
     }
+
     .jugador:last-child { border-bottom: none; }
-    .jugador:hover { background: #f0fdf4; }
-    .jugador.ganador { background: var(--color-ganador-bg); font-weight: 700; color: var(--color-principal); }
-    .jugador.bye { color: #9ca3af; font-style: italic; cursor: default; }
-    .nombre { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .jugador:active { background: var(--verde-suave); }
+
+    .jugador.ganador {
+      background: var(--verde-suave);
+      font-weight: 700;
+      color: var(--verde-oscuro);
+    }
+
+    .jugador.perdedor {
+      opacity: 0.55;
+    }
+
+    .jugador.bye {
+      color: #9ca3af;
+      font-style: italic;
+      cursor: default;
+      background: #fafafa;
+    }
+
+    .nombre-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nombre {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .check-win {
+      color: var(--verde-medio);
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
     .puntos {
-      width: 44px;
+      width: 48px;
       text-align: center;
       border: 1px solid var(--borde);
-      border-radius: 4px;
-      padding: 4px;
-      font-size: 0.85rem;
+      border-radius: 8px;
+      padding: 5px 4px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--texto);
+      font-weight: 600;
+      flex-shrink: 0;
     }
 
+    .puntos:focus {
+      outline: 2px solid var(--verde-medio);
+      border-color: transparent;
+    }
+
+    /* PODIO */
     .podio-box {
-      background: var(--color-principal);
-      color: var(--blanco);
-      padding: 14px;
-      border-radius: 10px;
-      margin-top: 6px;
-      font-size: 0.92rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .podio-box h3 { margin: 0 0 4px 0; font-size: 1rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 6px; }
-    .oculto { display: none !important; }
-    .ayuda { font-size: 0.82rem; color: #6b7280; margin: 4px 0 0 0; }
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="marca">
-    <!-- CAMBIA logo.png POR EL NOMBRE EXACTO DE TU IMAGEN EN GITHUB -->
-    <img src="logo.png" alt="Logo del club" class="logo" onerror="this.style.display='none'">
-    <h1>Eliminatorias</h1>
-  </div>
-  <div id="acciones-torneo" class="oculto" style="display:flex; gap:8px;">
-    <button class="secundario" onclick="copiarResumen()">Copiar</button>
-    <button class="peligro" onclick="reiniciar()">Nuevo</button>
-  </div>
-</header>
-
-<div id="setup" class="panel">
-  <strong>Participantes o equipos (<span id="contador">0</span>)</strong>
-  <p class="ayuda">Escribe un nombre y pulsa + o Intro. Los pases directos (BYE) se calculan solos.</p>
-
-  <div class="entrada-grupo">
-    <input type="text" id="nuevo-nombre" placeholder="Nombre del arquero o equipo..." autocomplete="off">
-    <button onclick="agregarParticipante()">+</button>
-  </div>
-
-  <div id="lista-participantes" class="lista-participantes"></div>
-
-  <div class="opciones">
-    <label><input type="checkbox" id="mezclar" checked> Sortear cruces</label>
-    <label><input type="checkbox" id="todas-posiciones" checked> Disputar todas las posiciones (5º/6º, 7º/8º... para que nadie pare)</label>
-  </div>
-
-  <div class="controles">
-    <button onclick="crearTorneo()">Generar cuadro</button>
-  </div>
-</div>
-
-<div id="zona-torneo" class="oculto">
-  <p class="ayuda" style="margin-bottom:12px;">Pulsa sobre el ganador de cada cruce para pasarlo a la siguiente ronda. Los puntos son opcionales.</p>
-  <div id="bracket" class="bracket"></div>
-</div>
-
-<script>
-  let participantes = [];
-  let estado = { rondas: [], total: 0, todasPosiciones: true };
-
-  const inputNombre = document.getElementById('nuevo-nombre');
-  inputNombre.addEventListener('keypress', e => {
-    if (e.key === 'Enter') agregarParticipante();
-  });
-
-  function agregarParticipante() {
-    const nombre = inputNombre.value.trim();
-    if (!nombre) return;
-    participantes.push(nombre);
-    inputNombre.value = '';
-    inputNombre.focus();
-    renderParticipantes();
-  }
-
-  function eliminarParticipante(index) {
-    participantes.splice(index, 1);
-    renderParticipantes();
-  }
-
-  function renderParticipantes() {
-    document.getElementById('contador').textContent = participantes.length;
-    const cont = document.getElementById('lista-participantes');
-    cont.innerHTML = '';
-    participantes.forEach((nombre, i) => {
-      const chip = document.createElement('div');
-      chip.className = 'chip';
-      chip.innerHTML = `<span>${nombre}</span><button onclick="eliminarParticipante(${i})" title="Quitar">×</button>`;
-      cont.appendChild(chip);
-    });
-  }
-
-  function cargarGuardado() {
-    const data = localStorage.getItem('torneo_arco_v3');
-    if (data) {
-      estado = JSON.parse(data);
-      mostrarTorneo();
-    }
-  }
-
-  function guardar() {
-    localStorage.setItem('torneo_arco_v3', JSON.stringify(estado));
-  }
-
-  function crearTorneo() {
-    if (participantes.length < 2) {
-      alert('Añade al menos 2 participantes.');
-      return;
-    }
-
-    let nombres = [...participantes];
-    if (document.getElementById('mezclar').checked) {
-      nombres.sort(() => Math.random() - 0.5);
-    }
-
-    const total = Math.pow(2, Math.ceil(Math.log2(nombres.length)));
-    const numByes = total - nombres.length;
-    const numRondas = Math.log2(total);
-    const todasPosiciones = document.getElementById('todas-posiciones').checked;
-
-    const rondas = [];
-    let r0 = [];
-    let idx = 0;
-
-    for (let i = 0; i < numByes; i++) {
-      r0.push({ p1: nombres[idx++], p2: 'BYE', s1: '', s2: '', ganador: null });
-    }
-    while (idx < nombres.length) {
-      r0.push({ p1: nombres[idx++], p2: nombres[idx++], s1: '', s2: '', ganador: null });
-    }
-    rondas.push(r0);
-
-    for (let r = 1; r < numRondas; r++) {
-      let matches = [];
-      for (let m = 0; m < total / 2; m++) {
-        matches.push({ p1: null, p2: null, s1: '', s2: '', ganador: null });
-      }
-      rondas.push(matches);
-    }
-
-    estado = { rondas, total, todasPosiciones };
-
-    // Resolver BYEs iniciales automáticamente
-    for (let m = 0; m < r0.length; m++) {
-      comprobarBye(0, m);
-    }
-
-    guardar();
-    mostrarTorneo();
-  }
-
-  function comprobarBye(r, m) {
-    const match = estado.rondas[r][m];
-    if (!match.p1 || !match.p2) return;
-    if (match.p1 === 'BYE' && match.p2 === 'BYE') {
-      match.ganador = 1;
-      avanzar(r, m, 'BYE', 'BYE');
-    } else if (match.p2 === 'BYE') {
-      match.ganador = 1;
-      avanzar(r, m, match.p1, 'BYE');
-    } else if (match.p1 === 'BYE') {
-      match.ganador = 2;
-      avanzar(r, m, match.p2, 'BYE');
-    }
-  }
-
-  function avanzar(r, m, ganadorNombre, perdedorNombre) {
-    const numRondas = estado.rondas.length;
-    if (r + 1 >= numRondas) return;
-
-    const blockSize = (estado.total / 2) / Math.pow(2, r);
-    const blockIdx = Math.floor(m / blockSize);
-    const posInBlock = m % blockSize;
-    const nextBlockSize = blockSize / 2;
-    const slot = (posInBlock % 2 === 0) ? 'p1' : 'p2';
-
-    // Destino del ganador
-    const winMatchIdx = (blockIdx * 2) * nextBlockSize + Math.floor(posInBlock / 2);
-    actualizarDestino(r + 1, winMatchIdx, slot, ganadorNombre);
-
-    // Destino del perdedor (siempre en semifinales para el bronce, o siempre si "todasPosiciones" está activo)
-    const esSemiPrincipal = (r === numRondas - 2 && blockIdx === 0);
-    if (estado.todasPosiciones || esSemiPrincipal) {
-      const loseMatchIdx = (blockIdx * 2 + 1) * nextBlockSize + Math.floor(posInBlock / 2);
-      actualizarDestino(r + 1, loseMatchIdx, slot, perdedorNombre);
-    }
-  }
-
-  function actualizarDestino(r, m, slot, nombre) {
-    const target = estado.rondas[r][m];
-    if (target[slot] !== nombre) {
-      target[slot] = nombre;
-      target.ganador = null;
-      target.s1 = '';
-      target.s2 = '';
-      avanzar(r, m, null, null);
-    }
-    comprobarBye(r, m);
-  }
-
-  function elegirGanador(r, m, cual) {
-    const match = estado.rondas[r][m];
-    if (!match.p1 || !match.p2 || match.p1 === 'BYE' || match.p2 === 'BYE') return;
-    match.ganador = cual;
-    const ganadorNombre = cual === 1 ? match.p1 : match.p2;
-    const perdedorNombre = cual === 1 ? match.p2 : match.p1;
-    avanzar(r, m, ganadorNombre, perdedorNombre);
-    guardar();
-    render();
-  }
-
-  function actualizarPuntos(r, m, cual, valor) {
-    estado.rondas[r][m][cual === 1 ? 's1' : 's2'] = valor;
-    guardar();
-  }
-
-  function nombreRonda(r, totalRondas) {
-    const faltan = totalRondas - r;
-    if (faltan === 1) return 'Finales';
-    if (faltan === 2) return 'Semifinales';
-    if (faltan === 3) return 'Cuartos';
-    if (faltan === 4) return 'Octavos';
-    return 'Ronda ' + (r + 1);
-  }
-
-  function infoCruce(r, m) {
-    const numRondas = estado.rondas.length;
-    if (r === numRondas - 1) {
-      if (m === 0) return { texto: '🥇 Final por el Oro (1º / 2º)', clase: 'oro' };
-      if (m === 1) return { texto: '🥉 Final por el Bronce (3º / 4º)', clase: 'bronce' };
-      return { texto: `Puestos ${m * 2 + 1}º / ${m * 2 + 2}º`, clase: '' };
-    }
-    const blockSize = (estado.total / 2) / Math.pow(2, r);
-    const blockIdx = Math.floor(m / blockSize);
-    if (blockIdx === 0) return null;
-    const start = blockIdx * blockSize * 2 + 1;
-    const end = start + blockSize * 2 - 1;
-    return { texto: `Puestos ${start}º - ${end}º`, clase: '' };
-  }
-
-  function debeMostrarCruce(r, m) {
-    const match = estado.rondas[r][m];
-    if (match.p1 === 'BYE' && match.p2 === 'BYE') return false;
-    if (estado.todasPosiciones) return true;
-
-    const numRondas = estado.rondas.length;
-    const blockSize = (estado.total / 2) / Math.pow(2, r);
-    const blockIdx = Math.floor(m / blockSize);
-
-    // En modo normal: solo cuadro principal + Final por el Bronce (m === 1 en última ronda)
-    if (blockIdx === 0) return true;
-    if (r === numRondas - 1 && m === 1 && estado.total >= 4) return true;
-    return false;
-  }
-
-  function mostrarTorneo() {
-    document.getElementById('setup').classList.add('oculto');
-    document.getElementById('zona-torneo').classList.remove('oculto');
-    document.getElementById('acciones-torneo').classList.remove('oculto');
-    render();
-  }
-
-  function render() {
-    const cont = document.getElementById('bracket');
-    cont.innerHTML = '';
-    const numRondas = estado.rondas.length;
-
-    estado.rondas.forEach((ronda, r) => {
-      const col = document.createElement('div');
-      col.className = 'ronda';
-      col.innerHTML = `<h2>${nombreRonda(r, numRondas)}</h2>`;
-
-      ronda.forEach((match, m) => {
-        if (!debeMostrarCruce(r, m)) return;
-
-        const div = document.createElement('div');
-        div.className = 'cruce';
-
-        const etiqueta = infoCruce(r, m);
-        if (etiqueta) {
-          const tag = document.createElement('div');
-          tag.className = 'etiqueta-cruce ' + etiqueta.clase;
-          tag.textContent = etiqueta.texto;
-          div.appendChild(tag);
-        }
-
-        [1, 2].forEach(cual => {
-          const nombre = cual === 1 ? match.p1 : match.p2;
-          const pts = cual === 1 ? match.s1 : match.s2;
-          const row = document.createElement('div');
-          row.className = 'jugador' +
-            (match.ganador === cual ? ' ganador' : '') +
-            (nombre === 'BYE' ? ' bye' : '');
-
-          const span = document.createElement('span');
-          span.className = 'nombre';
-          span.textContent = nombre || '—';
-          row.appendChild(span);
-
-          if (nombre && nombre !== 'BYE') {
-            row.onclick = () => elegirGanador(r, m, cual);
-            const inp = document.createElement('input');
-            inp.type = 'text';
-            inp.className = 'puntos';
-            inp.placeholder = 'Pts';
-            inp.value = pts;
-            inp.onclick = e => e.stopPropagation();
-            inp.oninput = e => actualizarPuntos(r, m, cual, e.target.value);
-            row.appendChild(inp);
-          }
-          div.appendChild(row);
-        });
-
-        col.appendChild(div);
-      });
-
-      // Podio al final de la última columna
-      if (r === numRondas - 1) {
-        const finalOro = ronda[0];
-        const finalBronce = ronda[1];
-        const oro = finalOro && finalOro.ganador ? (finalOro.ganador === 1 ? finalOro.p1 : finalOro.p2) : null;
-        const plata = finalOro && finalOro.ganador ? (finalOro.ganador === 1 ? finalOro.p2 : finalOro.p1) : null;
-        const bronce = finalBronce && finalBronce.ganador ? (finalBronce.ganador === 1 ? finalBronce.p1 : finalBronce.p2) : null;
-
-        if (oro || bronce) {
-          const box = document.createElement('div');
-          box.className = 'podio-box';
-          box.innerHTML = `<h3>🏆 Podio</h3>` +
-            (oro ? `<div>🥇 <strong>Oro:</strong> ${oro}</div>` : '') +
-            (plata ? `<div>🥈 <strong>Plata:</strong> ${plata}</div>` : '') +
-            (bronce && bronce !== 'BYE' ? `<div>🥉 <strong>Bronce:</strong> ${bronce}</div>` : '');
-          col.appendChild(box);
-        }
-      }
-
-      cont.appendChild(col);
-    });
-  }
-
-  function copiarResumen() {
-    let texto = '🏹 *Resultados Eliminatorias*\n\n';
-    const ultima = estado.rondas[estado.rondas.length - 1];
-    if (ultima[0] && ultima[0].ganador) {
-      const oro = ultima[0].ganador === 1 ? ultima[0].p1 : ultima[0].p2;
-      const plata = ultima[0].ganador === 1 ? ultima[0].p2 : ultima[0].p1;
-      texto += `🥇 *Oro:* ${oro}\n🥈 *Plata:* ${plata}\n`;
-    }
-    if (ultima[1] && ultima[1].ganador) {
-      const bronce = ultima[1].ganador === 1 ? ultima[1].p1 : ultima[1].p2;
-      if (bronce !== 'BYE') texto += `🥉 *Bronce:* ${bronce}\n`;
-    }
-    texto += '\n';
-
-    estado.rondas.forEach((ronda, r) => {
-      let bloque = '';
-      ronda.forEach((m, idx) => {
-        if (!debeMostrarCruce(r, idx)) return;
-        if (m.p1 === 'BYE' || m.p2 === 'BYE') return;
-        const et = infoCruce(r, idx);
-        const prefijo = et ? `[${et.texto}] ` : '';
-        const p1 = m.p1 || '?';
-        const p2 = m.p2 || '?';
-        const s1 = m.s1 ? ` (${m.s1})` : '';
-        const s2 = m.s2 ? ` (${m.s2})` : '';
-        const g1 = m.ganador === 1 ? ' ✅' : '';
-        const g2 = m.ganador === 2 ? ' ✅' : '';
-        bloque += `• ${prefijo}${p1}${s1}${g1} vs ${p2}${s2}${g2}\n`;
-      });
+      background: linear-gradient(145deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
+      color
