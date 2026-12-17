@@ -508,4 +508,544 @@
     /* PODIO */
     .podio-box {
       background: linear-gradient(145deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
-      color
+      color: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px solid var(--dorado);
+      box-shadow: 0 6px 16px rgba(11, 59, 32, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .podio-box h3 {
+      margin: 0 0 4px 0;
+      font-size: 0.95rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 8px;
+    }
+
+    .podio-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .podio-item strong { font-weight: 700; }
+
+    .oculto { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="marca">
+    <!-- CAMBIA logo.png POR EL NOMBRE EXACTO DE TU ARCHIVO DE LOGO EN GITHUB -->
+    <img src="logo.png" alt="Logo del club" class="logo" onerror="this.style.display='none'">
+    <div class="titulos">
+      <h1>Eliminatorias</h1>
+      <span>Escuela de Tiro con Arco</span>
+    </div>
+  </div>
+  <div id="acciones-torneo" class="acciones-header oculto">
+    <button type="button" id="btn-copiar" class="btn-mini btn-blanco">Copiar</button>
+    <button type="button" id="btn-nuevo" class="btn-mini btn-peligro">Nuevo</button>
+  </div>
+</header>
+
+<section id="setup" class="panel">
+  <div class="panel-header">
+    <div class="panel-titulo">
+      Participantes <span id="contador" class="badge-contador">0</span>
+    </div>
+    <button type="button" id="btn-limpiar-lista" class="btn-limpiar oculto">Vaciar lista</button>
+  </div>
+  <p class="ayuda">Escribe un nombre o equipo y pulsa <strong>+</strong> o <strong>Intro</strong>. Los pases directos (BYE) se reparten solos.</p>
+
+  <form id="form-participante" class="entrada-grupo" autocomplete="off">
+    <input type="text" id="nuevo-nombre" placeholder="Nombre del arquero o equipo..." enterkeyhint="done">
+    <button type="submit" class="btn-add" aria-label="Añadir participante">+</button>
+  </form>
+
+  <div id="lista-participantes" class="lista-participantes"></div>
+
+  <div class="opciones">
+    <label class="switch-row">
+      <div>
+        Sortear enfrentamientos
+        <small>Mezcla el orden antes de montar el cuadro</small>
+      </div>
+      <span class="switch">
+        <input type="checkbox" id="mezclar" checked>
+        <span class="slider"></span>
+      </span>
+    </label>
+
+    <label class="switch-row">
+      <div>
+        Disputar todas las posiciones
+        <small>5º/6º, 7º/8º... para que nadie deje de tirar</small>
+      </div>
+      <span class="switch">
+        <input type="checkbox" id="todas-posiciones" checked>
+        <span class="slider"></span>
+      </span>
+    </label>
+  </div>
+
+  <button type="button" id="btn-generar" class="btn-principal">Generar cuadro</button>
+</section>
+
+<section id="zona-torneo" class="oculto">
+  <div class="aviso-tactil">
+    Toca el nombre del <strong>ganador</strong> de cada cruce para avanzarlo. Los puntos son opcionales.
+  </div>
+  <div id="bracket" class="bracket"></div>
+</section>
+
+<script>
+  const STORAGE_TORNEO = 'torneo_arcus_v4';
+  const STORAGE_LISTA = 'torneo_arcus_lista_v4';
+
+  let participantes = [];
+  let estado = { rondas: [], total: 0, todasPosiciones: true };
+
+  const formParticipante = document.getElementById('form-participante');
+  const inputNombre = document.getElementById('nuevo-nombre');
+  const listaCont = document.getElementById('lista-participantes');
+  const contadorEl = document.getElementById('contador');
+  const btnLimpiarLista = document.getElementById('btn-limpiar-lista');
+
+  // Añadir participante con botón + o tecla Intro/Ir del móvil
+  formParticipante.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nombre = inputNombre.value.trim();
+    if (!nombre) return;
+    participantes.push(nombre);
+    inputNombre.value = '';
+    guardarLista();
+    renderParticipantes();
+    inputNombre.focus();
+  });
+
+  btnLimpiarLista.addEventListener('click', function() {
+    if (confirm('¿Vaciar toda la lista de participantes?')) {
+      participantes = [];
+      guardarLista();
+      renderParticipantes();
+    }
+  });
+
+  document.getElementById('btn-generar').addEventListener('click', crearTorneo);
+  document.getElementById('btn-copiar').addEventListener('click', copiarResumen);
+  document.getElementById('btn-nuevo').addEventListener('click', reiniciar);
+
+  function guardarLista() {
+    try { localStorage.setItem(STORAGE_LISTA, JSON.stringify(participantes)); } catch (e) {}
+  }
+
+  function guardarTorneo() {
+    try { localStorage.setItem(STORAGE_TORNEO, JSON.stringify(estado)); } catch (e) {}
+  }
+
+  function cargarInicio() {
+    try {
+      const listaGuardada = localStorage.getItem(STORAGE_LISTA);
+      if (listaGuardada) participantes = JSON.parse(listaGuardada) || [];
+    } catch (e) { participantes = []; }
+    renderParticipantes();
+
+    try {
+      const torneoGuardado = localStorage.getItem(STORAGE_TORNEO);
+      if (torneoGuardado) {
+        const parsed = JSON.parse(torneoGuardado);
+        if (parsed && Array.isArray(parsed.rondas) && parsed.rondas.length > 0) {
+          estado = parsed;
+          mostrarTorneo();
+        }
+      }
+    } catch (e) {
+      localStorage.removeItem(STORAGE_TORNEO);
+    }
+  }
+
+  function renderParticipantes() {
+    contadorEl.textContent = participantes.length;
+    btnLimpiarLista.classList.toggle('oculto', participantes.length === 0);
+    listaCont.innerHTML = '';
+
+    if (participantes.length === 0) {
+      const vacio = document.createElement('div');
+      vacio.className = 'lista-vacia';
+      vacio.textContent = 'Todavía no hay participantes en la lista.';
+      listaCont.appendChild(vacio);
+      return;
+    }
+
+    participantes.forEach(function(nombre, i) {
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+
+      const num = document.createElement('span');
+      num.className = 'chip-num';
+      num.textContent = i + 1;
+
+      const txt = document.createElement('span');
+      txt.textContent = nombre;
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'chip-del';
+      del.textContent = '×';
+      del.title = 'Quitar';
+      del.addEventListener('click', function() {
+        participantes.splice(i, 1);
+        guardarLista();
+        renderParticipantes();
+      });
+
+      chip.appendChild(num);
+      chip.appendChild(txt);
+      chip.appendChild(del);
+      listaCont.appendChild(chip);
+    });
+  }
+
+  function crearTorneo() {
+    if (participantes.length < 2) {
+      alert('Añade al menos 2 participantes para generar el cuadro.');
+      return;
+    }
+
+    let nombres = [...participantes];
+    if (document.getElementById('mezclar').checked) {
+      for (let i = nombres.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [nombres[i], nombres[j]] = [nombres[j], nombres[i]];
+      }
+    }
+
+    const total = Math.pow(2, Math.ceil(Math.log2(nombres.length)));
+    const numByes = total - nombres.length;
+    const numRondas = Math.log2(total);
+    const todasPosiciones = document.getElementById('todas-posiciones').checked;
+
+    const rondas = [];
+    const r0 = [];
+    let idx = 0;
+
+    for (let i = 0; i < numByes; i++) {
+      r0.push({ p1: nombres[idx++], p2: 'BYE', s1: '', s2: '', ganador: null });
+    }
+    while (idx < nombres.length) {
+      r0.push({ p1: nombres[idx++], p2: nombres[idx++], s1: '', s2: '', ganador: null });
+    }
+    rondas.push(r0);
+
+    for (let r = 1; r < numRondas; r++) {
+      const matches = [];
+      for (let m = 0; m < total / 2; m++) {
+        matches.push({ p1: null, p2: null, s1: '', s2: '', ganador: null });
+      }
+      rondas.push(matches);
+    }
+
+    estado = { rondas, total, todasPosiciones };
+
+    for (let m = 0; m < r0.length; m++) {
+      comprobarBye(0, m);
+    }
+
+    guardarTorneo();
+    mostrarTorneo();
+  }
+
+  function comprobarBye(r, m) {
+    const match = estado.rondas[r][m];
+    if (!match.p1 || !match.p2) return;
+    if (match.p1 === 'BYE' && match.p2 === 'BYE') {
+      match.ganador = 1;
+      avanzar(r, m, 'BYE', 'BYE');
+    } else if (match.p2 === 'BYE') {
+      match.ganador = 1;
+      avanzar(r, m, match.p1, 'BYE');
+    } else if (match.p1 === 'BYE') {
+      match.ganador = 2;
+      avanzar(r, m, match.p2, 'BYE');
+    }
+  }
+
+  function avanzar(r, m, ganadorNombre, perdedorNombre) {
+    const numRondas = estado.rondas.length;
+    if (r + 1 >= numRondas) return;
+
+    const blockSize = (estado.total / 2) / Math.pow(2, r);
+    const blockIdx = Math.floor(m / blockSize);
+    const posInBlock = m % blockSize;
+    const nextBlockSize = blockSize / 2;
+    const slot = (posInBlock % 2 === 0) ? 'p1' : 'p2';
+
+    const winMatchIdx = (blockIdx * 2) * nextBlockSize + Math.floor(posInBlock / 2);
+    actualizarDestino(r + 1, winMatchIdx, slot, ganadorNombre);
+
+    const esSemiPrincipal = (r === numRondas - 2 && blockIdx === 0);
+    if (estado.todasPosiciones || esSemiPrincipal) {
+      const loseMatchIdx = (blockIdx * 2 + 1) * nextBlockSize + Math.floor(posInBlock / 2);
+      actualizarDestino(r + 1, loseMatchIdx, slot, perdedorNombre);
+    }
+  }
+
+  function actualizarDestino(r, m, slot, nombre) {
+    const target = estado.rondas[r][m];
+    if (target[slot] !== nombre) {
+      target[slot] = nombre;
+      target.ganador = null;
+      target.s1 = '';
+      target.s2 = '';
+      avanzar(r, m, null, null);
+    }
+    comprobarBye(r, m);
+  }
+
+  function elegirGanador(r, m, cual) {
+    const match = estado.rondas[r][m];
+    if (!match.p1 || !match.p2 || match.p1 === 'BYE' || match.p2 === 'BYE') return;
+    match.ganador = cual;
+    const ganadorNombre = cual === 1 ? match.p1 : match.p2;
+    const perdedorNombre = cual === 1 ? match.p2 : match.p1;
+    avanzar(r, m, ganadorNombre, perdedorNombre);
+    guardarTorneo();
+    renderBracket();
+  }
+
+  function nombreRonda(r, totalRondas) {
+    const faltan = totalRondas - r;
+    if (faltan === 1) return 'Finales';
+    if (faltan === 2) return 'Semifinales';
+    if (faltan === 3) return 'Cuartos';
+    if (faltan === 4) return 'Octavos';
+    return 'Ronda ' + (r + 1);
+  }
+
+  function infoCruce(r, m) {
+    const numRondas = estado.rondas.length;
+    if (r === numRondas - 1) {
+      if (m === 0) return { texto: '🥇 Final por el Oro (1º / 2º)', clase: 'oro', borde: 'tipo-oro' };
+      if (m === 1) return { texto: '🥉 Final por el Bronce (3º / 4º)', clase: 'bronce', borde: 'tipo-bronce' };
+      return { texto: `Puestos ${m * 2 + 1}º / ${m * 2 + 2}º`, clase: '', borde: 'tipo-puesto' };
+    }
+    const blockSize = (estado.total / 2) / Math.pow(2, r);
+    const blockIdx = Math.floor(m / blockSize);
+    if (blockIdx === 0) return null;
+    const start = blockIdx * blockSize * 2 + 1;
+    const end = start + blockSize * 2 - 1;
+    return { texto: `Puestos ${start}º - ${end}º`, clase: '', borde: 'tipo-puesto' };
+  }
+
+  function debeMostrarCruce(r, m) {
+    const match = estado.rondas[r][m];
+    if (match.p1 === 'BYE' && match.p2 === 'BYE') return false;
+    if (estado.todasPosiciones) return true;
+
+    const numRondas = estado.rondas.length;
+    const blockSize = (estado.total / 2) / Math.pow(2, r);
+    const blockIdx = Math.floor(m / blockSize);
+
+    if (blockIdx === 0) return true;
+    if (r === numRondas - 1 && m === 1 && estado.total >= 4) return true;
+    return false;
+  }
+
+  function mostrarTorneo() {
+    document.getElementById('setup').classList.add('oculto');
+    document.getElementById('zona-torneo').classList.remove('oculto');
+    document.getElementById('acciones-torneo').classList.remove('oculto');
+    renderBracket();
+  }
+
+  function renderBracket() {
+    const cont = document.getElementById('bracket');
+    cont.innerHTML = '';
+    const numRondas = estado.rondas.length;
+
+    estado.rondas.forEach(function(ronda, r) {
+      const col = document.createElement('div');
+      col.className = 'ronda';
+
+      const titulo = document.createElement('h2');
+      titulo.className = 'ronda-titulo';
+      titulo.textContent = nombreRonda(r, numRondas);
+      col.appendChild(titulo);
+
+      ronda.forEach(function(match, m) {
+        if (!debeMostrarCruce(r, m)) return;
+
+        const etiqueta = infoCruce(r, m);
+        const div = document.createElement('div');
+        div.className = 'cruce' + (etiqueta ? ' ' + etiqueta.borde : '');
+
+        if (etiqueta) {
+          const tag = document.createElement('div');
+          tag.className = 'etiqueta-cruce ' + etiqueta.clase;
+          tag.textContent = etiqueta.texto;
+          div.appendChild(tag);
+        }
+
+        [1, 2].forEach(function(cual) {
+          const nombre = cual === 1 ? match.p1 : match.p2;
+          const pts = cual === 1 ? match.s1 : match.s2;
+          const esGanador = match.ganador === cual;
+          const esPerdedor = match.ganador && match.ganador !== cual;
+
+          const row = document.createElement('div');
+          row.className = 'jugador' +
+            (esGanador ? ' ganador' : '') +
+            (esPerdedor ? ' perdedor' : '') +
+            (nombre === 'BYE' ? ' bye' : '');
+
+          const wrap = document.createElement('div');
+          wrap.className = 'nombre-wrap';
+
+          const span = document.createElement('span');
+          span.className = 'nombre';
+          span.textContent = nombre || 'Por definir';
+          wrap.appendChild(span);
+
+          if (esGanador && nombre !== 'BYE') {
+            const chk = document.createElement('span');
+            chk.className = 'check-win';
+            chk.textContent = '✓';
+            wrap.appendChild(chk);
+          }
+
+          row.appendChild(wrap);
+
+          if (nombre && nombre !== 'BYE') {
+            row.addEventListener('click', function() {
+              elegirGanador(r, m, cual);
+            });
+
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.maxLength = 5;
+            inp.className = 'puntos';
+            inp.placeholder = 'Pts';
+            inp.value = pts;
+            inp.addEventListener('click', function(e) { e.stopPropagation(); });
+            inp.addEventListener('input', function(e) {
+              estado.rondas[r][m][cual === 1 ? 's1' : 's2'] = e.target.value;
+              guardarTorneo();
+            });
+            row.appendChild(inp);
+          }
+          div.appendChild(row);
+        });
+
+        col.appendChild(div);
+      });
+
+      if (r === numRondas - 1) {
+        const finalOro = ronda[0];
+        const finalBronce = ronda[1];
+        const oro = finalOro && finalOro.ganador ? (finalOro.ganador === 1 ? finalOro.p1 : finalOro.p2) : null;
+        const plata = finalOro && finalOro.ganador ? (finalOro.ganador === 1 ? finalOro.p2 : finalOro.p1) : null;
+        const bronce = finalBronce && finalBronce.ganador ? (finalBronce.ganador === 1 ? finalBronce.p1 : finalBronce.p2) : null;
+
+        if (oro || (bronce && bronce !== 'BYE')) {
+          const box = document.createElement('div');
+          box.className = 'podio-box';
+
+          const h3 = document.createElement('h3');
+          h3.textContent = '🏆 Podio Final';
+          box.appendChild(h3);
+
+          const crearFilaPodio = function(medalla, cargo, ganador) {
+            const item = document.createElement('div');
+            item.className = 'podio-item';
+            const b = document.createElement('strong');
+            b.textContent = medalla + ' ' + cargo + ':';
+            const n = document.createElement('span');
+            n.textContent = ganador;
+            item.appendChild(b);
+            item.appendChild(n);
+            box.appendChild(item);
+          };
+
+          if (oro) crearFilaPodio('🥇', 'Oro', oro);
+          if (plata) crearFilaPodio('🥈', 'Plata', plata);
+          if (bronce && bronce !== 'BYE') crearFilaPodio('🥉', 'Bronce', bronce);
+
+          col.appendChild(box);
+        }
+      }
+
+      cont.appendChild(col);
+    });
+  }
+
+  function copiarResumen() {
+    let texto = '🏹 *Resultados Eliminatorias*\n\n';
+    const ultima = estado.rondas[estado.rondas.length - 1];
+
+    if (ultima[0] && ultima[0].ganador) {
+      const oro = ultima[0].ganador === 1 ? ultima[0].p1 : ultima[0].p2;
+      const plata = ultima[0].ganador === 1 ? ultima[0].p2 : ultima[0].p1;
+      texto += `🥇 *Oro:* ${oro}\n🥈 *Plata:* ${plata}\n`;
+    }
+    if (ultima[1] && ultima[1].ganador) {
+      const bronce = ultima[1].ganador === 1 ? ultima[1].p1 : ultima[1].p2;
+      if (bronce !== 'BYE') texto += `🥉 *Bronce:* ${bronce}\n`;
+    }
+    texto += '\n';
+
+    estado.rondas.forEach(function(ronda, r) {
+      let bloque = '';
+      ronda.forEach(function(m, idx) {
+        if (!debeMostrarCruce(r, idx)) return;
+        if (m.p1 === 'BYE' || m.p2 === 'BYE') return;
+        const et = infoCruce(r, idx);
+        const prefijo = et ? `[${et.texto}] ` : '';
+        const p1 = m.p1 || '?';
+        const p2 = m.p2 || '?';
+        const s1 = m.s1 ? ` (${m.s1})` : '';
+        const s2 = m.s2 ? ` (${m.s2})` : '';
+        const g1 = m.ganador === 1 ? ' ✅' : '';
+        const g2 = m.ganador === 2 ? ' ✅' : '';
+        bloque += `• ${prefijo}${p1}${s1}${g1} vs ${p2}${s2}${g2}\n`;
+      });
+      if (bloque) {
+        texto += `*${nombreRonda(r, estado.rondas.length)}*\n` + bloque + '\n';
+      }
+    });
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(function() {
+        alert('Resumen copiado. Ya puedes pegarlo en WhatsApp.');
+      });
+    } else {
+      prompt('Copia el resumen desde aquí:', texto);
+    }
+  }
+
+  function reiniciar() {
+    if (confirm('¿Empezar un torneo nuevo? Se borrará el cuadro actual (la lista de participantes se mantiene).')) {
+      localStorage.removeItem(STORAGE_TORNEO);
+      estado = { rondas: [], total: 0, todasPosiciones: true };
+      document.getElementById('setup').classList.remove('oculto');
+      document.getElementById('zona-torneo').classList.add('oculto');
+      document.getElementById('acciones-torneo').classList.add('oculto');
+    }
+  }
+
+  cargarInicio();
+</script>
+</body>
+</html>
