@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Eliminatorias · Arcus Ignis</title>
+  <!-- CAMBIA icono.png POR EL NOMBRE EXACTO DE LA IMAGEN QUE QUIERAS COMO ICONO EN EL MÓVIL -->
+  <link rel="icon" href="icono.png">
+  <link rel="apple-touch-icon" href="icono.png">
+  <meta name="theme-color" content="#0b3b20">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@400;600;700&display=swap" rel="stylesheet">
@@ -113,7 +118,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .panel-titulo {
@@ -133,21 +140,62 @@
       border-radius: 20px;
     }
 
-    .btn-limpiar {
+    .acciones-lista {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-texto {
       background: none;
       color: var(--texto-sec);
       border: none;
       font-size: 0.78rem;
-      padding: 4px 8px;
+      font-weight: 600;
+      padding: 4px 6px;
       cursor: pointer;
       text-decoration: underline;
     }
 
+    .btn-texto.verde {
+      color: var(--verde-medio);
+    }
+
+    /* SELECTOR DE MODO (SORTEO / RANKING) */
+    .modo-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #edf3ef;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      margin-bottom: 12px;
+    }
+
+    .modo-btn {
+      background: transparent;
+      color: var(--texto-sec);
+      border: none;
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    .modo-btn.activo {
+      background: var(--verde-medio);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(11, 59, 32, 0.22);
+    }
+
     .ayuda {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--texto-sec);
       margin: 0 0 14px 0;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     /* FORMULARIO DE ENTRADA */
@@ -157,12 +205,10 @@
     }
 
     .entrada-grupo input {
-      flex: 1;
-      min-width: 0;
-      padding: 13px 14px;
+      padding: 13px 12px;
       border: 2px solid var(--borde);
       border-radius: 12px;
-      font-size: 16px; /* Evita zoom automático en móviles */
+      font-size: 16px;
       background: #f9fbfa;
       color: var(--texto);
       transition: border-color 0.2s, background 0.2s;
@@ -172,6 +218,17 @@
       outline: none;
       border-color: var(--verde-medio);
       background: #ffffff;
+    }
+
+    #nuevo-nombre {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #nuevo-puntos {
+      width: 82px;
+      text-align: center;
+      flex-shrink: 0;
     }
 
     .btn-add {
@@ -197,13 +254,19 @@
       background: var(--verde-oscuro);
     }
 
-    /* LISTA DE PARTICIPANTES */
+    /* LISTA EN MODO SORTEO (CHIPS) */
     .lista-participantes {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 16px;
       min-height: 24px;
+    }
+
+    .lista-participantes.modo-ranking {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 8px;
     }
 
     .lista-vacia {
@@ -230,29 +293,89 @@
       animation: popIn 0.18s ease-out;
     }
 
+    /* FILAS EN MODO RANKING */
+    .ranking-fila {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fbf9;
+      border: 1px solid #c9e3d3;
+      padding: 8px 10px;
+      border-radius: 12px;
+      animation: popIn 0.18s ease-out;
+    }
+
+    .ranking-izq {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ranking-nombre {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ranking-der {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .input-prev-pts {
+      width: 74px;
+      text-align: center;
+      padding: 7px 6px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      background: #ffffff;
+    }
+
+    .input-prev-pts:focus {
+      outline: none;
+      border-color: var(--verde-medio);
+      box-shadow: 0 0 0 2px rgba(20, 83, 45, 0.15);
+    }
+
     @keyframes popIn {
-      from { transform: scale(0.88); opacity: 0; }
+      from { transform: scale(0.95); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
     .chip-num {
       background: var(--verde-medio);
       color: #ffffff;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 12px;
       font-size: 0.72rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
+
+    .chip-num.top1 { background: var(--dorado); }
 
     .chip-del {
       background: none;
       color: var(--texto-sec);
       border: none;
-      padding: 0 2px;
-      font-size: 1.15rem;
+      padding: 0 4px;
+      font-size: 1.25rem;
       line-height: 1;
       cursor: pointer;
     }
@@ -384,8 +507,8 @@
     }
 
     .ronda {
-      min-width: 260px;
-      max-width: 280px;
+      min-width: 265px;
+      max-width: 285px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
@@ -548,11 +671,11 @@
 
 <header>
   <div class="marca">
-    <!-- CAMBIA logo.png POR EL NOMBRE EXACTO DE TU ARCHIVO DE LOGO EN GITHUB -->
+    <!-- CAMBIA logo.png POR EL NOMBRE EXACTO DE TU LOGO DE CABECERA EN GITHUB -->
     <img src="logo.png" alt="Logo del club" class="logo" onerror="this.style.display='none'">
     <div class="titulos">
       <h1>Eliminatorias</h1>
-      <span>Escuela de Tiro con Arco</span>
+      <span>Club Deportivo Arcus Ignis</span>
     </div>
   </div>
   <div id="acciones-torneo" class="acciones-header oculto">
@@ -566,29 +689,31 @@
     <div class="panel-titulo">
       Participantes <span id="contador" class="badge-contador">0</span>
     </div>
-    <button type="button" id="btn-limpiar-lista" class="btn-limpiar oculto">Vaciar lista</button>
+    <div class="acciones-lista">
+      <button type="button" id="btn-ordenar-lista" class="btn-texto verde oculto">Ordenar ranking</button>
+      <button type="button" id="btn-limpiar-lista" class="btn-texto oculto">Vaciar</button>
+    </div>
   </div>
-  <p class="ayuda">Escribe un nombre o equipo y pulsa <strong>+</strong> o <strong>Intro</strong>. Los pases directos (BYE) se reparten solos.</p>
+
+  <!-- SELECTOR DE MODO -->
+  <div class="modo-selector" role="tablist">
+    <button type="button" id="modo-sorteo" class="modo-btn activo">🎲 Sorteo aleatorio</button>
+    <button type="button" id="modo-ranking" class="modo-btn">🎯 Ranking previo</button>
+  </div>
+
+  <p id="texto-ayuda" class="ayuda">
+    Escribe cada nombre y pulsa <strong>+</strong> o <strong>Intro</strong>. Los cruces se sortean al azar y los BYE se reparten solos.
+  </p>
 
   <form id="form-participante" class="entrada-grupo" autocomplete="off">
     <input type="text" id="nuevo-nombre" placeholder="Nombre del arquero o equipo..." enterkeyhint="done">
+    <input type="text" id="nuevo-puntos" class="oculto" inputmode="decimal" placeholder="Pts" aria-label="Puntuación previa">
     <button type="submit" class="btn-add" aria-label="Añadir participante">+</button>
   </form>
 
   <div id="lista-participantes" class="lista-participantes"></div>
 
   <div class="opciones">
-    <label class="switch-row">
-      <div>
-        Sortear enfrentamientos
-        <small>Mezcla el orden antes de montar el cuadro</small>
-      </div>
-      <span class="switch">
-        <input type="checkbox" id="mezclar" checked>
-        <span class="slider"></span>
-      </span>
-    </label>
-
     <label class="switch-row">
       <div>
         Disputar todas las posiciones
@@ -605,35 +730,71 @@
 </section>
 
 <section id="zona-torneo" class="oculto">
-  <div class="aviso-tactil">
+  <div id="aviso-tactil" class="aviso-tactil">
     Toca el nombre del <strong>ganador</strong> de cada cruce para avanzarlo. Los puntos son opcionales.
   </div>
   <div id="bracket" class="bracket"></div>
 </section>
 
 <script>
-  const STORAGE_TORNEO = 'torneo_arcus_v4';
-  const STORAGE_LISTA = 'torneo_arcus_lista_v4';
+  const STORAGE_TORNEO = 'torneo_arcus_v5';
+  const STORAGE_LISTA = 'torneo_arcus_lista_v5';
+  const STORAGE_MODO = 'torneo_arcus_modo_v5';
 
-  let participantes = [];
-  let estado = { rondas: [], total: 0, todasPosiciones: true };
+  let participantes = []; // [{ nombre: string, prevPts: string }]
+  let modoCuadro = 'sorteo'; // 'sorteo' | 'ranking'
+  let estado = { rondas: [], total: 0, todasPosiciones: true, modo: 'sorteo' };
 
   const formParticipante = document.getElementById('form-participante');
   const inputNombre = document.getElementById('nuevo-nombre');
+  const inputPuntos = document.getElementById('nuevo-puntos');
   const listaCont = document.getElementById('lista-participantes');
   const contadorEl = document.getElementById('contador');
   const btnLimpiarLista = document.getElementById('btn-limpiar-lista');
+  const btnOrdenarLista = document.getElementById('btn-ordenar-lista');
+  const btnModoSorteo = document.getElementById('modo-sorteo');
+  const btnModoRanking = document.getElementById('modo-ranking');
+  const textoAyuda = document.getElementById('texto-ayuda');
 
-  // Añadir participante con botón + o tecla Intro/Ir del móvil
+  btnModoSorteo.addEventListener('click', function() { cambiarModo('sorteo'); });
+  btnModoRanking.addEventListener('click', function() { cambiarModo('ranking'); });
+
+  function cambiarModo(nuevoModo) {
+    modoCuadro = nuevoModo;
+    try { localStorage.setItem(STORAGE_MODO, modoCuadro); } catch (e) {}
+
+    const esRanking = modoCuadro === 'ranking';
+    btnModoSorteo.classList.toggle('activo', !esRanking);
+    btnModoRanking.classList.toggle('activo', esRanking);
+    inputPuntos.classList.toggle('oculto', !esRanking);
+    listaCont.classList.toggle('modo-ranking', esRanking);
+
+    textoAyuda.innerHTML = esRanking
+      ? 'Anota la <strong>puntuación previa</strong> de cada arquero. Se crea el cuadro oficial (1º vs último, mejores con BYE) y los empates se sortean.'
+      : 'Escribe cada nombre y pulsa <strong>+</strong> o <strong>Intro</strong>. Los cruces se sortean al azar y los BYE se reparten solos.';
+
+    renderParticipantes();
+  }
+
   formParticipante.addEventListener('submit', function(e) {
     e.preventDefault();
     const nombre = inputNombre.value.trim();
     if (!nombre) return;
-    participantes.push(nombre);
+    const prevPts = modoCuadro === 'ranking' ? inputPuntos.value.trim() : '';
+    participantes.push({ nombre: nombre, prevPts: prevPts });
     inputNombre.value = '';
+    inputPuntos.value = '';
     guardarLista();
     renderParticipantes();
     inputNombre.focus();
+  });
+
+  btnOrdenarLista.addEventListener('click', function() {
+    participantes.sort(function(a, b) {
+      return parseScore(b.prevPts) - parseScore(a.prevPts);
+    });
+    guardarLista();
+    renderParticipantes();
   });
 
   btnLimpiarLista.addEventListener('click', function() {
@@ -648,6 +809,12 @@
   document.getElementById('btn-copiar').addEventListener('click', copiarResumen);
   document.getElementById('btn-nuevo').addEventListener('click', reiniciar);
 
+  function parseScore(val) {
+    if (val === null || val === undefined || String(val).trim() === '') return -Infinity;
+    const num = parseFloat(String(val).replace(',', '.'));
+    return isNaN(num) ? -Infinity : num;
+  }
+
   function guardarLista() {
     try { localStorage.setItem(STORAGE_LISTA, JSON.stringify(participantes)); } catch (e) {}
   }
@@ -658,10 +825,27 @@
 
   function cargarInicio() {
     try {
-      const listaGuardada = localStorage.getItem(STORAGE_LISTA);
-      if (listaGuardada) participantes = JSON.parse(listaGuardada) || [];
+      const modoGuardado = localStorage.getItem(STORAGE_MODO);
+      if (modoGuardado === 'ranking' || modoGuardado === 'sorteo') {
+        modoCuadro = modoGuardado;
+      }
+    } catch (e) {}
+
+    try {
+      let listaGuardada = localStorage.getItem(STORAGE_LISTA);
+      if (!listaGuardada) {
+        listaGuardada = localStorage.getItem('torneo_arcus_lista_v4');
+      }
+      if (listaGuardada) {
+        const raw = JSON.parse(listaGuardada) || [];
+        participantes = raw.map(function(item) {
+          if (typeof item === 'string') return { nombre: item, prevPts: '' };
+          return { nombre: item.nombre || '', prevPts: item.prevPts || '' };
+        }).filter(function(p) { return p.nombre.length > 0; });
+      }
     } catch (e) { participantes = []; }
-    renderParticipantes();
+
+    cambiarModo(modoCuadro);
 
     try {
       const torneoGuardado = localStorage.getItem(STORAGE_TORNEO);
@@ -677,9 +861,41 @@
     }
   }
 
+  function calcularPosicionesLive() {
+    const indices = participantes.map(function(p, idx) {
+      return { idx: idx, pts: parseScore(p.prevPts) };
+    });
+    indices.sort(function(a, b) {
+      if (b.pts !== a.pts) return b.pts - a.pts;
+      return a.idx - b.idx;
+    });
+
+    const posiciones = new Array(participantes.length);
+    indices.forEach(function(item, rank) {
+      if (rank > 0 && item.pts === indices[rank - 1].pts && item.pts !== -Infinity) {
+        posiciones[item.idx] = posiciones[indices[rank - 1].idx];
+      } else {
+        posiciones[item.idx] = rank + 1;
+      }
+    });
+    return posiciones;
+  }
+
+  function actualizarBadgesRanking() {
+    const posiciones = calcularPosicionesLive();
+    const badges = listaCont.querySelectorAll('.chip-num[data-idx]');
+    badges.forEach(function(badge) {
+      const idx = parseInt(badge.getAttribute('data-idx'), 10);
+      const pos = posiciones[idx];
+      badge.textContent = '#' + pos;
+      badge.classList.toggle('top1', pos === 1 && parseScore(participantes[idx].prevPts) !== -Infinity);
+    });
+  }
+
   function renderParticipantes() {
     contadorEl.textContent = participantes.length;
     btnLimpiarLista.classList.toggle('oculto', participantes.length === 0);
+    btnOrdenarLista.classList.toggle('oculto', modoCuadro !== 'ranking' || participantes.length < 2);
     listaCont.innerHTML = '';
 
     if (participantes.length === 0) {
@@ -690,33 +906,105 @@
       return;
     }
 
-    participantes.forEach(function(nombre, i) {
-      const chip = document.createElement('div');
-      chip.className = 'chip';
+    const esRanking = modoCuadro === 'ranking';
+    const posiciones = esRanking ? calcularPosicionesLive() : [];
 
-      const num = document.createElement('span');
-      num.className = 'chip-num';
-      num.textContent = i + 1;
+    participantes.forEach(function(item, i) {
+      if (esRanking) {
+        const fila = document.createElement('div');
+        fila.className = 'ranking-fila';
 
-      const txt = document.createElement('span');
-      txt.textContent = nombre;
+        const izq = document.createElement('div');
+        izq.className = 'ranking-izq';
 
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'chip-del';
-      del.textContent = '×';
-      del.title = 'Quitar';
-      del.addEventListener('click', function() {
-        participantes.splice(i, 1);
-        guardarLista();
-        renderParticipantes();
-      });
+        const num = document.createElement('span');
+        num.className = 'chip-num' + (posiciones[i] === 1 && parseScore(item.prevPts) !== -Infinity ? ' top1' : '');
+        num.setAttribute('data-idx', i);
+        num.textContent = '#' + posiciones[i];
 
-      chip.appendChild(num);
-      chip.appendChild(txt);
-      chip.appendChild(del);
-      listaCont.appendChild(chip);
+        const txt = document.createElement('span');
+        txt.className = 'ranking-nombre';
+        txt.textContent = item.nombre;
+
+        izq.appendChild(num);
+        izq.appendChild(txt);
+
+        const der = document.createElement('div');
+        der.className = 'ranking-der';
+
+        const inpPts = document.createElement('input');
+        inpPts.type = 'text';
+        inpPts.inputMode = 'decimal';
+        inpPts.className = 'input-prev-pts';
+        inpPts.placeholder = 'Pts';
+        inpPts.value = item.prevPts;
+        inpPts.addEventListener('input', function(e) {
+          participantes[i].prevPts = e.target.value;
+          guardarLista();
+          actualizarBadgesRanking();
+        });
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'chip-del';
+        del.textContent = '×';
+        del.title = 'Quitar';
+        del.addEventListener('click', function() {
+          participantes.splice(i, 1);
+          guardarLista();
+          renderParticipantes();
+        });
+
+        der.appendChild(inpPts);
+        der.appendChild(del);
+
+        fila.appendChild(izq);
+        fila.appendChild(der);
+        listaCont.appendChild(fila);
+      } else {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+
+        const num = document.createElement('span');
+        num.className = 'chip-num';
+        num.textContent = i + 1;
+
+        const txt = document.createElement('span');
+        txt.textContent = item.nombre;
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'chip-del';
+        del.textContent = '×';
+        del.title = 'Quitar';
+        del.addEventListener('click', function() {
+          participantes.splice(i, 1);
+          guardarLista();
+          renderParticipantes();
+        });
+
+        chip.appendChild(num);
+        chip.appendChild(txt);
+        chip.appendChild(del);
+        listaCont.appendChild(chip);
+      }
     });
+  }
+
+  // Genera el orden oficial de cabezas de serie para que 1º y 2º solo se crucen en la final
+  // y los pases directos (BYE) vayan siempre a los mejores clasificados
+  function generarOrdenSemillas(total) {
+    let seeds = [1, 2];
+    while (seeds.length < total) {
+      const nextSize = seeds.length * 2;
+      const next = [];
+      for (let i = 0; i < seeds.length; i++) {
+        next.push(seeds[i]);
+        next.push(nextSize + 1 - seeds[i]);
+      }
+      seeds = next;
+    }
+    return seeds;
   }
 
   function crearTorneo() {
@@ -725,28 +1013,49 @@
       return;
     }
 
-    let nombres = [...participantes];
-    if (document.getElementById('mezclar').checked) {
-      for (let i = nombres.length - 1; i > 0; i--) {
+    let listaOrdenada = [];
+
+    if (modoCuadro === 'ranking') {
+      // Ordenar por puntuación previa (mayor a menor). Empates se sortean al azar.
+      const conDesempate = participantes.map(function(p) {
+        return {
+          nombre: p.nombre,
+          pts: parseScore(p.prevPts),
+          rnd: Math.random()
+        };
+      });
+      conDesempate.sort(function(a, b) {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        return a.rnd - b.rnd;
+      });
+      listaOrdenada = conDesempate.map(function(p, idx) {
+        return '#' + (idx + 1) + ' ' + p.nombre;
+      });
+    } else {
+      // Sorteo puro (Fisher-Yates)
+      listaOrdenada = participantes.map(function(p) { return p.nombre; });
+      for (let i = listaOrdenada.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [nombres[i], nombres[j]] = [nombres[j], nombres[i]];
+        const temp = listaOrdenada[i];
+        listaOrdenada[i] = listaOrdenada[j];
+        listaOrdenada[j] = temp;
       }
     }
 
-    const total = Math.pow(2, Math.ceil(Math.log2(nombres.length)));
-    const numByes = total - nombres.length;
+    const total = Math.pow(2, Math.ceil(Math.log2(listaOrdenada.length)));
     const numRondas = Math.log2(total);
     const todasPosiciones = document.getElementById('todas-posiciones').checked;
+    const ordenSemillas = generarOrdenSemillas(total);
 
     const rondas = [];
     const r0 = [];
-    let idx = 0;
 
-    for (let i = 0; i < numByes; i++) {
-      r0.push({ p1: nombres[idx++], p2: 'BYE', s1: '', s2: '', ganador: null });
-    }
-    while (idx < nombres.length) {
-      r0.push({ p1: nombres[idx++], p2: nombres[idx++], s1: '', s2: '', ganador: null });
+    for (let i = 0; i < total; i += 2) {
+      const idx1 = ordenSemillas[i] - 1;
+      const idx2 = ordenSemillas[i + 1] - 1;
+      const p1 = idx1 < listaOrdenada.length ? listaOrdenada[idx1] : 'BYE';
+      const p2 = idx2 < listaOrdenada.length ? listaOrdenada[idx2] : 'BYE';
+      r0.push({ p1: p1, p2: p2, s1: '', s2: '', ganador: null });
     }
     rondas.push(r0);
 
@@ -758,7 +1067,12 @@
       rondas.push(matches);
     }
 
-    estado = { rondas, total, todasPosiciones };
+    estado = {
+      rondas: rondas,
+      total: total,
+      todasPosiciones: todasPosiciones,
+      modo: modoCuadro
+    };
 
     for (let m = 0; m < r0.length; m++) {
       comprobarBye(0, m);
@@ -868,6 +1182,9 @@
     document.getElementById('setup').classList.add('oculto');
     document.getElementById('zona-torneo').classList.remove('oculto');
     document.getElementById('acciones-torneo').classList.remove('oculto');
+    const etiquetaModo = estado.modo === 'ranking' ? 'Cuadro por ranking previo' : 'Cuadro por sorteo aleatorio';
+    document.getElementById('aviso-tactil').innerHTML =
+      `<strong>${etiquetaModo}</strong> · Toca el ganador de cada cruce para avanzarlo.`;
     renderBracket();
   }
 
@@ -992,7 +1309,8 @@
   }
 
   function copiarResumen() {
-    let texto = '🏹 *Resultados Eliminatorias*\n\n';
+    let texto = '🏹 *Resultados Eliminatorias*\n';
+    texto += estado.modo === 'ranking' ? '_Modalidad: Cuadro por ranking previo_\n\n' : '_Modalidad: Sorteo aleatorio_\n\n';
     const ultima = estado.rondas[estado.rondas.length - 1];
 
     if (ultima[0] && ultima[0].ganador) {
@@ -1038,7 +1356,7 @@
   function reiniciar() {
     if (confirm('¿Empezar un torneo nuevo? Se borrará el cuadro actual (la lista de participantes se mantiene).')) {
       localStorage.removeItem(STORAGE_TORNEO);
-      estado = { rondas: [], total: 0, todasPosiciones: true };
+      estado = { rondas: [], total: 0, todasPosiciones: true, modo: modoCuadro };
       document.getElementById('setup').classList.remove('oculto');
       document.getElementById('zona-torneo').classList.add('oculto');
       document.getElementById('acciones-torneo').classList.add('oculto');
