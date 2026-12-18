@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Eliminatorias · Arcus Ignis</title>
-  <!-- CAMBIA icono.png POR EL NOMBRE EXACTO DE LA IMAGEN QUE QUIERAS COMO ICONO EN EL MÓVIL -->
+  <!-- CAMBIA icono.png POR EL NOMBRE EXACTO DE LA IMAGEN DEL ICONO EN EL MÓVIL -->
   <link rel="icon" href="icono.png">
   <link rel="apple-touch-icon" href="icono.png">
   <meta name="theme-color" content="#0b3b20">
@@ -191,6 +191,65 @@
       box-shadow: 0 2px 6px rgba(11, 59, 32, 0.22);
     }
 
+    /* PREGUNTA DE MODALIDAD WA (AIRE LIBRE / SALA) */
+    .modalidad-box {
+      background: #f4faf6;
+      border: 1px solid #b8dfc8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modalidad-pregunta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      margin: 0 0 8px 0;
+      text-align: center;
+    }
+
+    .modalidad-opciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mod-btn {
+      background: #ffffff;
+      color: var(--texto);
+      border: 2px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: border-color 0.2s, background 0.2s, transform 0.1s;
+    }
+
+    .mod-btn:active { transform: scale(0.97); }
+
+    .mod-btn strong {
+      font-size: 0.84rem;
+      color: var(--verde-oscuro);
+    }
+
+    .mod-btn span {
+      font-size: 0.72rem;
+      color: var(--texto-sec);
+      font-weight: 600;
+    }
+
+    .mod-btn.activo {
+      background: var(--verde-suave);
+      border-color: var(--verde-medio);
+      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.15);
+    }
+
+    .mod-btn.activo strong { color: var(--verde-oscuro); }
+    .mod-btn.activo span { color: var(--verde-medio); }
+
     .ayuda {
       font-size: 0.79rem;
       color: var(--texto-sec);
@@ -199,13 +258,40 @@
     }
 
     /* FORMULARIO DE ENTRADA */
-    .entrada-grupo {
+    .entrada-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entrada-fila-nombre {
       display: flex;
       gap: 8px;
     }
 
-    .entrada-grupo input {
-      padding: 13px 12px;
+    .entrada-fila-scores {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .campo-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .campo-mini label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--texto-sec);
+      text-transform: uppercase;
+      padding-left: 4px;
+    }
+
+    .entrada-form input {
+      width: 100%;
+      padding: 12px 12px;
       border: 2px solid var(--borde);
       border-radius: 12px;
       font-size: 16px;
@@ -214,21 +300,22 @@
       transition: border-color 0.2s, background 0.2s;
     }
 
-    .entrada-grupo input:focus {
+    .entrada-form input:focus {
       outline: none;
       border-color: var(--verde-medio);
       background: #ffffff;
     }
 
+    .entrada-fila-scores input {
+      padding: 9px 6px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
     #nuevo-nombre {
       flex: 1;
       min-width: 0;
-    }
-
-    #nuevo-puntos {
-      width: 82px;
-      text-align: center;
-      flex-shrink: 0;
     }
 
     .btn-add {
@@ -266,7 +353,7 @@
     .lista-participantes.modo-ranking {
       flex-direction: column;
       flex-wrap: nowrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .lista-vacia {
@@ -293,47 +380,66 @@
       animation: popIn 0.18s ease-out;
     }
 
-    /* FILAS EN MODO RANKING */
+    /* TARJETAS EN MODO RANKING */
     .ranking-fila {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fbf9;
+      border: 1px solid #c9e3d3;
+      padding: 10px 12px;
+      border-radius: 12px;
+      animation: popIn 0.18s ease-out;
+    }
+
+    .ranking-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: #f8fbf9;
-      border: 1px solid #c9e3d3;
-      padding: 8px 10px;
-      border-radius: 12px;
-      animation: popIn 0.18s ease-out;
+      gap: 8px;
     }
 
     .ranking-izq {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
       min-width: 0;
     }
 
     .ranking-nombre {
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--verde-oscuro);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .ranking-der {
-      display: flex;
-      align-items: center;
+    .ranking-inputs {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
       gap: 8px;
-      flex-shrink: 0;
+    }
+
+    .ranking-campo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ranking-campo span {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--texto-sec);
+      text-transform: uppercase;
+      text-align: center;
     }
 
     .input-prev-pts {
-      width: 74px;
+      width: 100%;
       text-align: center;
-      padding: 7px 6px;
+      padding: 7px 4px;
       border: 1px solid var(--borde);
       border-radius: 8px;
       font-size: 15px;
@@ -356,9 +462,9 @@
     .chip-num {
       background: var(--verde-medio);
       color: #ffffff;
-      min-width: 26px;
+      min-width: 28px;
       height: 24px;
-      padding: 0 6px;
+      padding: 0 7px;
       border-radius: 12px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -369,6 +475,7 @@
     }
 
     .chip-num.top1 { background: var(--dorado); }
+    .chip-num.empate { background: #475569; }
 
     .chip-del {
       background: none;
@@ -488,13 +595,14 @@
     /* CUADRO DE ELIMINATORIAS */
     .aviso-tactil {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--texto-sec);
       background: #ffffff;
       border: 1px solid var(--borde);
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       margin-bottom: 14px;
+      line-height: 1.4;
     }
 
     .bracket {
@@ -701,32 +809,65 @@
     <button type="button" id="modo-ranking" class="modo-btn">🎯 Ranking previo</button>
   </div>
 
-  <p id="texto-ayuda" class="ayuda">
-    Escribe cada nombre y pulsa <strong>+</strong> o <strong>Intro</strong>. Los cruces se sortean al azar y los BYE se reparten solos.
-  </p>
-
-  <form id="form-participante" class="entrada-grupo" autocomplete="off">
-    <input type="text" id="nuevo-nombre" placeholder="Nombre del arquero o equipo..." enterkeyhint="done">
-    <input type="text" id="nuevo-puntos" class="oculto" inputmode="decimal" placeholder="Pts" aria-label="Puntuación previa">
-    <button type="submit" class="btn-add" aria-label="Añadir participante">+</button>
-  </form>
-
-  <div id="lista-participantes" class="lista-participantes"></div>
-
-  <div class="opciones">
-    <label class="switch-row">
-      <div>
-        Disputar todas las posiciones
-        <small>5º/6º, 7º/8º... para que nadie deje de tirar</small>
-      </div>
-      <span class="switch">
-        <input type="checkbox" id="todas-posiciones" checked>
-        <span class="slider"></span>
-      </span>
-    </label>
+  <!-- PREGUNTA DE MODALIDAD WA ANTES DE PUNTUAR -->
+  <div id="bloque-modalidad" class="modalidad-box oculto">
+    <p class="modalidad-pregunta">¿Qué modalidad de desempate WA vais a usar?</p>
+    <div class="modalidad-opciones">
+      <button type="button" id="btn-mod-aire" class="mod-btn">
+        <strong>☀️ Aire Libre</strong>
+        <span>10+X y X</span>
+      </button>
+      <button type="button" id="btn-mod-sala" class="mod-btn">
+        <strong>🏟️ Sala</strong>
+        <span>10 y 9</span>
+      </button>
+    </div>
   </div>
 
-  <button type="button" id="btn-generar" class="btn-principal">Generar cuadro</button>
+  <div id="contenido-setup">
+    <p id="texto-ayuda" class="ayuda">
+      Escribe cada nombre y pulsa <strong>+</strong> o <strong>Intro</strong>. Los cruces se sortean al azar y los BYE se reparten solos.
+    </p>
+
+    <form id="form-participante" class="entrada-form" autocomplete="off">
+      <div class="entrada-fila-nombre">
+        <input type="text" id="nuevo-nombre" placeholder="Nombre del arquero o equipo..." enterkeyhint="done">
+        <button type="submit" class="btn-add" aria-label="Añadir participante">+</button>
+      </div>
+
+      <div id="fila-scores-nuevo" class="entrada-fila-scores oculto">
+        <div class="campo-mini">
+          <label for="nuevo-puntos">Puntos</label>
+          <input type="text" id="nuevo-puntos" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="campo-mini">
+          <label id="lbl-nuevo-tb1" for="nuevo-tb1">10+X</label>
+          <input type="text" id="nuevo-tb1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="campo-mini">
+          <label id="lbl-nuevo-tb2" for="nuevo-tb2">X</label>
+          <input type="text" id="nuevo-tb2" inputmode="numeric" placeholder="0">
+        </div>
+      </div>
+    </form>
+
+    <div id="lista-participantes" class="lista-participantes"></div>
+
+    <div class="opciones">
+      <label class="switch-row">
+        <div>
+          Disputar todas las posiciones
+          <small>5º/6º, 7º/8º... para que nadie deje de tirar</small>
+        </div>
+        <span class="switch">
+          <input type="checkbox" id="todas-posiciones" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" id="btn-generar" class="btn-principal">Generar cuadro</button>
+  </div>
 </section>
 
 <section id="zona-torneo" class="oculto">
@@ -737,17 +878,28 @@
 </section>
 
 <script>
-  const STORAGE_TORNEO = 'torneo_arcus_v5';
-  const STORAGE_LISTA = 'torneo_arcus_lista_v5';
-  const STORAGE_MODO = 'torneo_arcus_modo_v5';
+  const STORAGE_TORNEO = 'torneo_arcus_v6';
+  const STORAGE_LISTA = 'torneo_arcus_lista_v6';
+  const STORAGE_MODO = 'torneo_arcus_modo_v6';
+  const STORAGE_MODALIDAD = 'torneo_arcus_mod_wa_v6';
 
-  let participantes = []; // [{ nombre: string, prevPts: string }]
+  let participantes = []; // [{ nombre, prevPts, tb1, tb2 }]
   let modoCuadro = 'sorteo'; // 'sorteo' | 'ranking'
-  let estado = { rondas: [], total: 0, todasPosiciones: true, modo: 'sorteo' };
+  let modalidadWA = null; // null | 'aire' | 'sala'
+  let estado = { rondas: [], total: 0, todasPosiciones: true, modo: 'sorteo', modalidadWA: null };
 
   const formParticipante = document.getElementById('form-participante');
   const inputNombre = document.getElementById('nuevo-nombre');
   const inputPuntos = document.getElementById('nuevo-puntos');
+  const inputTb1 = document.getElementById('nuevo-tb1');
+  const inputTb2 = document.getElementById('nuevo-tb2');
+  const lblNuevoTb1 = document.getElementById('lbl-nuevo-tb1');
+  const lblNuevoTb2 = document.getElementById('lbl-nuevo-tb2');
+  const filaScoresNuevo = document.getElementById('fila-scores-nuevo');
+  const bloqueModalidad = document.getElementById('bloque-modalidad');
+  const contenidoSetup = document.getElementById('contenido-setup');
+  const btnModAire = document.getElementById('btn-mod-aire');
+  const btnModSala = document.getElementById('btn-mod-sala');
   const listaCont = document.getElementById('lista-participantes');
   const contadorEl = document.getElementById('contador');
   const btnLimpiarLista = document.getElementById('btn-limpiar-lista');
@@ -758,19 +910,54 @@
 
   btnModoSorteo.addEventListener('click', function() { cambiarModo('sorteo'); });
   btnModoRanking.addEventListener('click', function() { cambiarModo('ranking'); });
+  btnModAire.addEventListener('click', function() { elegirModalidad('aire'); });
+  btnModSala.addEventListener('click', function() { elegirModalidad('sala'); });
+
+  function etiquetasWA(mod) {
+    if (mod === 'sala') {
+      return { t1: '10', t2: '9', texto: 'Sala (10 y 9)' };
+    }
+    return { t1: '10+X', t2: 'X', texto: 'Aire Libre (10+X y X)' };
+  }
+
+  function elegirModalidad(mod) {
+    modalidadWA = mod;
+    try { localStorage.setItem(STORAGE_MODALIDAD, modalidadWA); } catch (e) {}
+    actualizarUIModo();
+  }
 
   function cambiarModo(nuevoModo) {
     modoCuadro = nuevoModo;
     try { localStorage.setItem(STORAGE_MODO, modoCuadro); } catch (e) {}
+    actualizarUIModo();
+  }
 
+  function actualizarUIModo() {
     const esRanking = modoCuadro === 'ranking';
     btnModoSorteo.classList.toggle('activo', !esRanking);
     btnModoRanking.classList.toggle('activo', esRanking);
-    inputPuntos.classList.toggle('oculto', !esRanking);
+
+    bloqueModalidad.classList.toggle('oculto', !esRanking);
+    btnModAire.classList.toggle('activo', modalidadWA === 'aire');
+    btnModSala.classList.toggle('activo', modalidadWA === 'sala');
+
+    // En modo ranking, primero preguntamos Aire Libre o Sala antes de mostrar el formulario
+    const esperandoModalidad = esRanking && !modalidadWA;
+    contenidoSetup.classList.toggle('oculto', esperandoModalidad);
+
+    if (esperandoModalidad) {
+      btnOrdenarLista.classList.add('oculto');
+      return;
+    }
+
+    const et = etiquetasWA(modalidadWA);
+    filaScoresNuevo.classList.toggle('oculto', !esRanking);
     listaCont.classList.toggle('modo-ranking', esRanking);
+    lblNuevoTb1.textContent = et.t1;
+    lblNuevoTb2.textContent = et.t2;
 
     textoAyuda.innerHTML = esRanking
-      ? 'Anota la <strong>puntuación previa</strong> de cada arquero. Se crea el cuadro oficial (1º vs último, mejores con BYE) y los empates se sortean.'
+      ? `Criterio WA · <strong>${et.texto}</strong>. Se empareja en orden oficial (1º vs último, 1º arriba y 2º abajo) desempatando por <strong>${et.t1}</strong> y <strong>${et.t2}</strong>.`
       : 'Escribe cada nombre y pulsa <strong>+</strong> o <strong>Intro</strong>. Los cruces se sortean al azar y los BYE se reparten solos.';
 
     renderParticipantes();
@@ -780,19 +967,24 @@
     e.preventDefault();
     const nombre = inputNombre.value.trim();
     if (!nombre) return;
-    const prevPts = modoCuadro === 'ranking' ? inputPuntos.value.trim() : '';
-    participantes.push({ nombre: nombre, prevPts: prevPts });
+    const esRanking = modoCuadro === 'ranking';
+    participantes.push({
+      nombre: nombre,
+      prevPts: esRanking ? inputPuntos.value.trim() : '',
+      tb1: esRanking ? inputTb1.value.trim() : '',
+      tb2: esRanking ? inputTb2.value.trim() : ''
+    });
     inputNombre.value = '';
     inputPuntos.value = '';
+    inputTb1.value = '';
+    inputTb2.value = '';
     guardarLista();
     renderParticipantes();
     inputNombre.focus();
   });
 
   btnOrdenarLista.addEventListener('click', function() {
-    participantes.sort(function(a, b) {
-      return parseScore(b.prevPts) - parseScore(a.prevPts);
-    });
+    participantes.sort(compararRanking);
     guardarLista();
     renderParticipantes();
   });
@@ -815,6 +1007,25 @@
     return isNaN(num) ? -Infinity : num;
   }
 
+  function parseTiebreak(val) {
+    if (val === null || val === undefined || String(val).trim() === '') return 0;
+    const num = parseInt(String(val).trim(), 10);
+    return isNaN(num) ? 0 : num;
+  }
+
+  function compararRanking(a, b) {
+    const ptsA = parseScore(a.prevPts);
+    const ptsB = parseScore(b.prevPts);
+    if (ptsB !== ptsA) return ptsB - ptsA;
+    const tb1A = parseTiebreak(a.tb1);
+    const tb1B = parseTiebreak(b.tb1);
+    if (tb1B !== tb1A) return tb1B - tb1A;
+    const tb2A = parseTiebreak(a.tb2);
+    const tb2B = parseTiebreak(b.tb2);
+    if (tb2B !== tb2A) return tb2B - tb2A;
+    return 0;
+  }
+
   function guardarLista() {
     try { localStorage.setItem(STORAGE_LISTA, JSON.stringify(participantes)); } catch (e) {}
   }
@@ -829,23 +1040,31 @@
       if (modoGuardado === 'ranking' || modoGuardado === 'sorteo') {
         modoCuadro = modoGuardado;
       }
+      const modGuardada = localStorage.getItem(STORAGE_MODALIDAD);
+      if (modGuardada === 'aire' || modGuardada === 'sala') {
+        modalidadWA = modGuardada;
+      }
     } catch (e) {}
 
     try {
-      let listaGuardada = localStorage.getItem(STORAGE_LISTA);
-      if (!listaGuardada) {
-        listaGuardada = localStorage.getItem('torneo_arcus_lista_v4');
-      }
+      let listaGuardada = localStorage.getItem(STORAGE_LISTA)
+        || localStorage.getItem('torneo_arcus_lista_v5')
+        || localStorage.getItem('torneo_arcus_lista_v4');
       if (listaGuardada) {
         const raw = JSON.parse(listaGuardada) || [];
         participantes = raw.map(function(item) {
-          if (typeof item === 'string') return { nombre: item, prevPts: '' };
-          return { nombre: item.nombre || '', prevPts: item.prevPts || '' };
+          if (typeof item === 'string') return { nombre: item, prevPts: '', tb1: '', tb2: '' };
+          return {
+            nombre: item.nombre || '',
+            prevPts: item.prevPts || '',
+            tb1: item.tb1 || '',
+            tb2: item.tb2 || ''
+          };
         }).filter(function(p) { return p.nombre.length > 0; });
       }
     } catch (e) { participantes = []; }
 
-    cambiarModo(modoCuadro);
+    actualizarUIModo();
 
     try {
       const torneoGuardado = localStorage.getItem(STORAGE_TORNEO);
@@ -862,22 +1081,22 @@
   }
 
   function calcularPosicionesLive() {
-    const indices = participantes.map(function(p, idx) {
-      return { idx: idx, pts: parseScore(p.prevPts) };
-    });
-    indices.sort(function(a, b) {
-      if (b.pts !== a.pts) return b.pts - a.pts;
-      return a.idx - b.idx;
+    const indices = participantes.map(function(p, idx) { return idx; });
+    indices.sort(function(iA, iB) {
+      const cmp = compararRanking(participantes[iA], participantes[iB]);
+      return cmp !== 0 ? cmp : iA - iB;
     });
 
     const posiciones = new Array(participantes.length);
-    indices.forEach(function(item, rank) {
-      if (rank > 0 && item.pts === indices[rank - 1].pts && item.pts !== -Infinity) {
-        posiciones[item.idx] = posiciones[indices[rank - 1].idx];
-      } else {
-        posiciones[item.idx] = rank + 1;
-      }
-    });
+    for (let r = 0; r < indices.length; r++) {
+      const idx = indices[r];
+      const tienePts = parseScore(participantes[idx].prevPts) !== -Infinity;
+      const empataConPrev = r > 0 && tienePts && compararRanking(participantes[idx], participantes[indices[r - 1]]) === 0;
+      const empataConSig = r < indices.length - 1 && tienePts && compararRanking(participantes[idx], participantes[indices[r + 1]]) === 0;
+
+      const pos = empataConPrev ? posiciones[indices[r - 1]].pos : r + 1;
+      posiciones[idx] = { pos: pos, empatado: empataConPrev || empataConSig, tienePts: tienePts };
+    }
     return posiciones;
   }
 
@@ -886,16 +1105,17 @@
     const badges = listaCont.querySelectorAll('.chip-num[data-idx]');
     badges.forEach(function(badge) {
       const idx = parseInt(badge.getAttribute('data-idx'), 10);
-      const pos = posiciones[idx];
-      badge.textContent = '#' + pos;
-      badge.classList.toggle('top1', pos === 1 && parseScore(participantes[idx].prevPts) !== -Infinity);
+      const info = posiciones[idx];
+      badge.textContent = '#' + info.pos + (info.empatado ? '=' : '');
+      badge.classList.toggle('top1', info.pos === 1 && info.tienePts && !info.empatado);
+      badge.classList.toggle('empate', info.empatado);
     });
   }
 
   function renderParticipantes() {
     contadorEl.textContent = participantes.length;
     btnLimpiarLista.classList.toggle('oculto', participantes.length === 0);
-    btnOrdenarLista.classList.toggle('oculto', modoCuadro !== 'ranking' || participantes.length < 2);
+    btnOrdenarLista.classList.toggle('oculto', modoCuadro !== 'ranking' || !modalidadWA || participantes.length < 2);
     listaCont.innerHTML = '';
 
     if (participantes.length === 0) {
@@ -908,19 +1128,26 @@
 
     const esRanking = modoCuadro === 'ranking';
     const posiciones = esRanking ? calcularPosicionesLive() : [];
+    const et = etiquetasWA(modalidadWA);
 
     participantes.forEach(function(item, i) {
       if (esRanking) {
+        const info = posiciones[i];
         const fila = document.createElement('div');
         fila.className = 'ranking-fila';
+
+        const top = document.createElement('div');
+        top.className = 'ranking-top';
 
         const izq = document.createElement('div');
         izq.className = 'ranking-izq';
 
         const num = document.createElement('span');
-        num.className = 'chip-num' + (posiciones[i] === 1 && parseScore(item.prevPts) !== -Infinity ? ' top1' : '');
+        num.className = 'chip-num'
+          + (info.pos === 1 && info.tienePts && !info.empatado ? ' top1' : '')
+          + (info.empatado ? ' empate' : '');
         num.setAttribute('data-idx', i);
-        num.textContent = '#' + posiciones[i];
+        num.textContent = '#' + info.pos + (info.empatado ? '=' : '');
 
         const txt = document.createElement('span');
         txt.className = 'ranking-nombre';
@@ -928,21 +1155,6 @@
 
         izq.appendChild(num);
         izq.appendChild(txt);
-
-        const der = document.createElement('div');
-        der.className = 'ranking-der';
-
-        const inpPts = document.createElement('input');
-        inpPts.type = 'text';
-        inpPts.inputMode = 'decimal';
-        inpPts.className = 'input-prev-pts';
-        inpPts.placeholder = 'Pts';
-        inpPts.value = item.prevPts;
-        inpPts.addEventListener('input', function(e) {
-          participantes[i].prevPts = e.target.value;
-          guardarLista();
-          actualizarBadgesRanking();
-        });
 
         const del = document.createElement('button');
         del.type = 'button';
@@ -955,11 +1167,42 @@
           renderParticipantes();
         });
 
-        der.appendChild(inpPts);
-        der.appendChild(del);
+        top.appendChild(izq);
+        top.appendChild(del);
 
-        fila.appendChild(izq);
-        fila.appendChild(der);
+        const inputs = document.createElement('div');
+        inputs.className = 'ranking-inputs';
+
+        const crearCampo = function(labelTexto, campoKey, modoTeclado) {
+          const wrap = document.createElement('div');
+          wrap.className = 'ranking-campo';
+
+          const lbl = document.createElement('span');
+          lbl.textContent = labelTexto;
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.inputMode = modoTeclado;
+          inp.className = 'input-prev-pts';
+          inp.placeholder = '0';
+          inp.value = item[campoKey] || '';
+          inp.addEventListener('input', function(e) {
+            participantes[i][campoKey] = e.target.value;
+            guardarLista();
+            actualizarBadgesRanking();
+          });
+
+          wrap.appendChild(lbl);
+          wrap.appendChild(inp);
+          return wrap;
+        };
+
+        inputs.appendChild(crearCampo('Puntos', 'prevPts', 'decimal'));
+        inputs.appendChild(crearCampo(et.t1, 'tb1', 'numeric'));
+        inputs.appendChild(crearCampo(et.t2, 'tb2', 'numeric'));
+
+        fila.appendChild(top);
+        fila.appendChild(inputs);
         listaCont.appendChild(fila);
       } else {
         const chip = document.createElement('div');
@@ -991,16 +1234,21 @@
     });
   }
 
-  // Genera el orden oficial de cabezas de serie para que 1º y 2º solo se crucen en la final
-  // y los pases directos (BYE) vayan siempre a los mejores clasificados
+  // Orden oficial World Archery (Libro 2, Apéndice 3):
+  // 4: 1v4, 3v2 | 8: 1v8, 5v4, 3v6, 7v2 | 16: 1v16, 9v8, 5v12, 13v4, 3v14, 11v6, 7v10, 15v2
   function generarOrdenSemillas(total) {
     let seeds = [1, 2];
     while (seeds.length < total) {
       const nextSize = seeds.length * 2;
       const next = [];
       for (let i = 0; i < seeds.length; i++) {
-        next.push(seeds[i]);
-        next.push(nextSize + 1 - seeds[i]);
+        if (i % 2 === 0) {
+          next.push(seeds[i]);
+          next.push(nextSize + 1 - seeds[i]);
+        } else {
+          next.push(nextSize + 1 - seeds[i]);
+          next.push(seeds[i]);
+        }
       }
       seeds = next;
     }
@@ -1008,6 +1256,10 @@
   }
 
   function crearTorneo() {
+    if (modoCuadro === 'ranking' && !modalidadWA) {
+      alert('Selecciona primero si la tirada es Aire Libre o Sala.');
+      return;
+    }
     if (participantes.length < 2) {
       alert('Añade al menos 2 participantes para generar el cuadro.');
       return;
@@ -1016,16 +1268,19 @@
     let listaOrdenada = [];
 
     if (modoCuadro === 'ranking') {
-      // Ordenar por puntuación previa (mayor a menor). Empates se sortean al azar.
+      // Orden WA: Puntos -> 10+X (o 10) -> X (o 9) -> Sorteo si persiste empate exacto
       const conDesempate = participantes.map(function(p) {
         return {
           nombre: p.nombre,
-          pts: parseScore(p.prevPts),
+          prevPts: p.prevPts,
+          tb1: p.tb1,
+          tb2: p.tb2,
           rnd: Math.random()
         };
       });
       conDesempate.sort(function(a, b) {
-        if (b.pts !== a.pts) return b.pts - a.pts;
+        const cmp = compararRanking(a, b);
+        if (cmp !== 0) return cmp;
         return a.rnd - b.rnd;
       });
       listaOrdenada = conDesempate.map(function(p, idx) {
@@ -1071,7 +1326,8 @@
       rondas: rondas,
       total: total,
       todasPosiciones: todasPosiciones,
-      modo: modoCuadro
+      modo: modoCuadro,
+      modalidadWA: modoCuadro === 'ranking' ? modalidadWA : null
     };
 
     for (let m = 0; m < r0.length; m++) {
@@ -1182,9 +1438,14 @@
     document.getElementById('setup').classList.add('oculto');
     document.getElementById('zona-torneo').classList.remove('oculto');
     document.getElementById('acciones-torneo').classList.remove('oculto');
-    const etiquetaModo = estado.modo === 'ranking' ? 'Cuadro por ranking previo' : 'Cuadro por sorteo aleatorio';
+
+    let etiquetaModo = 'Cuadro por sorteo aleatorio';
+    if (estado.modo === 'ranking') {
+      const et = etiquetasWA(estado.modalidadWA);
+      etiquetaModo = `Cuadro WA · ${et.texto}`;
+    }
     document.getElementById('aviso-tactil').innerHTML =
-      `<strong>${etiquetaModo}</strong> · Toca el ganador de cada cruce para avanzarlo.`;
+      `<strong>${etiquetaModo}</strong><br>Toca el ganador de cada cruce para avanzarlo.`;
     renderBracket();
   }
 
@@ -1310,7 +1571,13 @@
 
   function copiarResumen() {
     let texto = '🏹 *Resultados Eliminatorias*\n';
-    texto += estado.modo === 'ranking' ? '_Modalidad: Cuadro por ranking previo_\n\n' : '_Modalidad: Sorteo aleatorio_\n\n';
+    if (estado.modo === 'ranking') {
+      const et = etiquetasWA(estado.modalidadWA);
+      texto += `_Modalidad: Cuadro WA · ${et.texto}_\n\n`;
+    } else {
+      texto += '_Modalidad: Sorteo aleatorio_\n\n';
+    }
+
     const ultima = estado.rondas[estado.rondas.length - 1];
 
     if (ultima[0] && ultima[0].ganador) {
@@ -1356,7 +1623,7 @@
   function reiniciar() {
     if (confirm('¿Empezar un torneo nuevo? Se borrará el cuadro actual (la lista de participantes se mantiene).')) {
       localStorage.removeItem(STORAGE_TORNEO);
-      estado = { rondas: [], total: 0, todasPosiciones: true, modo: modoCuadro };
+      estado = { rondas: [], total: 0, todasPosiciones: true, modo: modoCuadro, modalidadWA: modalidadWA };
       document.getElementById('setup').classList.remove('oculto');
       document.getElementById('zona-torneo').classList.add('oculto');
       document.getElementById('acciones-torneo').classList.add('oculto');
